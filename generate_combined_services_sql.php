@@ -1,21 +1,5 @@
 #!/usr/bin/env php
 <?php
-/**
- * Generates a single, self-contained SQL file that:
- *   1. Disables FK checks
- *   2. Truncates services + service_categories
- *   3. Inserts all service_categories (46 rows) FIRST
- *   4. Inserts all services (9,306 rows) SECOND
- *   5. Re-enables FK checks
- *
- * The output file can be imported directly via phpMyAdmin's Import tab.
- *
- * Usage:
- *   php generate_combined_services_sql.php
- *
- * Output:
- *   database/seeders/sql/04_combined_services_import.sql
- */
 
 $sqlDir = __DIR__ . '/database/seeders/sql';
 $outputFile = $sqlDir . '/04_combined_services_import.sql';

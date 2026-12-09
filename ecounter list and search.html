@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="../plugins/images/favicon.png">
+    <title>FEDERAL UNIVERSITY TEACHING HOSPITAL, LAFIA Hospital Management System</title>
+    <!-- Bootstrap Core CSS -->
+
+    <link href="/ConsultScripts/bootstrap.css" rel="stylesheet" />
+    <link href="/ConsultScripts/juerry_ui.css" rel="stylesheet" />
+    <link href="/Custom Script and css/plugins/bower_components/bootstrap-extension/css/bootstrap-extension.css" rel="stylesheet">
+    <!-- Menu CSS -->
+    <link href="/Custom Script and css/plugins/bower_components/sidebar-nav/dist/sidebar-nav.min.css" rel="stylesheet">
+    <!-- morris CSS -->
+    <link href="/Custom Script and css/plugins/bower_components/morrisjs/morris.css" rel="stylesheet">
+    <!-- animation CSS -->
+    <link href="/Custom Script and css/css/animate.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/Custom Script and css/css/style.min.css" rel="stylesheet">
+
+    <!-- color CSS -->
+    <link href="/Custom Script and css/css/colors/green-dark.css" id="theme" rel="stylesheet">
+
+    <link href="/Content/DataTable/CSS/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="/Content/DataTable/CSS/buttons.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .required:after {
+            content: "*";
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+
+
+    
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body>
+    <!-- Preloader -->
+    
+    <div id="wrapper">
+        <nav class="navbar navbar-default navbar-static-top m-b-0 hidden-print">
+            <div class="navbar-header">
+                <a class="navbar-toggle hidden-sm hidden-md hidden-lg " href="javascript:void(0)" data-toggle="collapse" data-target=".navbar-collapse"><i class="ti-menu"></i></a>
+                <div class="top-left-part"><a class="logo" href="/Home/Index"><b><img src="/Content/images/Dash.jpg" alt="home" width="50" height="50" /></b><span class="hidden-xs"><strong> FUTHL</strong></span></a></div>
+                <ul class="nav navbar-top-links navbar-left hidden-xs">
+                    <li><a href="javascript:void(0)" class="open-close hidden-xs waves-effect waves-light"><i class="icon-arrow-left-circle ti-menu"></i></a></li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#">Appointments </a>
+                                <ul class="dropdown-menu dropdown-user animated flipInY">
+                                    <li> <a href="/Appointments/Dash" class="waves-effect"> <span class="hide-menu">Dashboard</span></a> </li>
+                                    <li> <a href="/Appointments/Index" class="waves-effect"> <span class="hide-menu">Daily App.<span class="label label-rouded label-success pull-right">1</span></span></a> </li>
+                                    <li> <a href="/Appointments/Indexcomplete" class="waves-effect"><span class="hide-menu">Ap History<span class="label label-rouded label-warning pull-right">0</span></span></a> </li>
+                                    <li> <a href="/Appointments/Index" class="waves-effect"> <span class="hide-menu">Total App.<span class="label label-rouded label-danger pull-right">20737</span></span></a> </li>
+                                    <li><a href="/OnlineAppointments/index">Online Appointment</a></li>
+                                    <li><a href="/OnlineAppointments/indexApproved">Confirmed Online Appointment</a></li>
+                                </ul>
+                                <!-- /.dropdown-user -->
+                            </li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#">Admission|Discharge</a>
+                                <ul class="dropdown-menu dropdown-user animated flipInY">
+                                    <li> <a href="/Admissions/Dash" class="waves-effect"><i class="p-r-10"></i> <span class="hide-menu">Daily Admission Board</span></a> </li>
+                                    <li> <a href="/Admissions/DischargeDash" class="waves-effect"><i class="p-r-10"></i> <span class="hide-menu">Daily Discharge Board</span></a> </li>
+                                    <li> <a href="/Admissions/AdmissionIndex">Admission Report</a></li>
+                                    <li> <a href="/DischargeSummaries/index">Discharge Report</a></li>
+                                </ul>
+                                <!-- /.dropdown-user -->
+                            </li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#">Payment </a>
+                                <ul class="dropdown-menu dropdown-user animated flipInY">
+                                    <li><a href="/Home/Verfypay">Verify Payment</a></li>
+                                    <li><a href="/Home/verifiedbyself">Verified By Self</a></li>
+                                    <li><a href="/Home/ProjectManager">Verified Payments</a></li>
+                                    <li><a href="/Home/IndexRefund">Patient Refunds</a></li>
+                                </ul>
+                                <!-- /.dropdown-user -->
+                            </li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#">Report </a>
+                                <ul class="dropdown-menu dropdown-user animated flipInY">
+                                    <li><a href="/CancerRegister/dashboard">Cancer Register</a></li>
+                                </ul>
+                                <!-- /.dropdown-user -->
+                            </li>
+                </ul>
+                <ul class="nav navbar-top-links navbar-right pull-right">
+
+
+
+
+
+
+                    <!-- /.dropdown -->
+                    
+                    
+                    <!-- /.dropdown-tasks -->
+                    
+                    <!-- /.dropdown -->
+                    <li class="dropdown">
+                        <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"> <b class="hidden-xs">Hello! HOD  RECORD</b> </a>
+                        <ul class="dropdown-menu dropdown-user animated flipInY">
+                                <li><a href="/Staffs/Profile"><i class="ti-user"></i>  My Profile</a></li>
+
+                            <li><a href="/Manage/ChangePassword"><i class="ti-settings"></i> Change Password</a></li>
+                            <li><a href="/Account/LogOff"><i class="fa fa-power-off"></i>  Logout</a></li>
+                        </ul>
+                        <!-- /.dropdown-user -->
+                    </li>
+                    <!-- /.dropdown -->
+                </ul>
+            </div>
+            <!-- /.navbar-header -->
+            <!-- /.navbar-top-links -->
+            <!-- /.navbar-static-side -->
+        </nav>
+
+
+
+
+
+        <!-- Left navbar-header -->
+            <div class="navbar-default sidebar hidden-print" role="navigation">
+                <div class="sidebar-nav navbar-collapse slimscrollsidebar">
+                    <ul class="nav" id="side-menu">
+                        <li class="sidebar-search hidden-sm hidden-md hidden-lg">
+                            <!-- input-group -->
+                            
+                            <!-- /input-group -->
+                        </li>
+                        
+
+                            <li> <a href="/Chat/Index" class="waves-effect"><i class="ti-comment-alt p-r-10"></i> <span class="hide-menu">Chat<span class="label label-rouded label-danger pull-right">0</span></span></a> </li>
+                            <li> <a href="/Supports/Index" class="waves-effect"><i class="ti-support p-r-10"></i> <span class="hide-menu">Support<span class="label label-rouded label-danger pull-right"></span></span></a> </li>
+
+<li> <a href="/home/RecordDashBoard" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">Dashboard</span></a> </li>
+<li><a href="/Hospital_Patients/ActivatePatient"><b><span style="color:red">Activate Patient</span></b></a></li>
+
+
+<li>
+    <a href="#" class="waves-effect"><i data-icon="F" class="linea-icon linea-software fa-fw"></i> <span class="hide-menu">User Mgmt<span class="fa arrow"></span></span></a>
+    <ul class="nav nav-second-level">
+        <li><a href="/Hospital_Patients/Index">Hospital Patients</a></li>
+        <li><a href="/Hospital_Temp_Patients/Index">Temporal Patient</a></li>
+        <li><a href="/PatientFolderStatus/Index">Folder Location</a></li>
+        <li><a href="/PatientFolderStatus/IndexGeneral">Patient Seen</a></li>
+        <li><a href="/HealthRecordsStaffDeployments/Index">Unit Numbering</a></li>
+        <li><a href="/Hospital_Patients/indexStaff">Staff Reg.</a></li>
+        <li><a href="/REFERRALs/Index">Referrals</a></li>
+        <li><a href="/ClinicDailyCounts/Index">Clinic Daily Patient Count</a></li>
+        <li><a href="/ANCConsults/index">ANC Folder</a></li>
+        <li><a href="/vital_sign/indexReport">Vital Sign Report</a></li>
+        <li><a href="/Observation_Chart/indexReport">Observation Chart Report</a></li>
+    </ul>
+</li>
+
+<li>
+    <a href="#" class="waves-effect"><i data-icon="F" class="linea-icon linea-software fa-fw"></i> <span class="hide-menu">Payments<span class="fa arrow"></span></span></a>
+    <ul class="nav nav-second-level">
+        <li><a href="/PaymentVeri/PaymentCheck">Verify Payment</a></li>
+        <li class="divider"></li>
+        <li><a href="/PaymentVeri/verifiedbyself">Verified By Self</a></li>
+        <li class="divider"></li>
+        <li><a href="/GSalesReport/ProjectManager">Verified Payments</a></li>
+        <li><a href="/PaymentVeri/IndexRefund">Patient Refunds</a></li>
+        <li class="divider"></li>
+        <li><a href="/GSalesReport/RetainershipReportByDept">Retainsership Transaction Report</a></li>
+        <li class="divider"></li>
+        <li><a href="/GSalesReport/NHISTransactReportDept">NHIS Transaction Report</a></li>
+        <li class="divider"></li>
+        <li><a href="/GsalesUpgrade/TransactionByService">Report By Service(S)</a></li>
+        <li class="divider"></li>
+    </ul>
+</li>
+
+<li><a href="/GsalesUpgrade/addlab">General Service Payment Center </a></li>
+<li><a href="/WorkFlows/Index">Request Flow</a></li>
+
+
+
+                            <li class="hidden-print"><a href="/Account/LogOff"><i class="fa fa-power-off"></i>  Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        <!-- Left navbar-header end -->
+        <!-- Page Content -->
+        <div id="page-wrapper">
+            <div class="container-fluid">
+                <marquee width="60%" direction="left" height="50px" style="color:red; font-weight:bold;font-size:20px">
+                    
+                </marquee>
+                
+<link href="/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+
+
+<style>
+    .adm-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0,194,146,0.10);
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .adm-card-header {
+        background: linear-gradient(135deg, #00875a 60%, #00c292 100%);
+        color: #fff;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .adm-card-header h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .adm-card-header .header-meta {
+            font-size: 12px;
+            opacity: 0.85;
+        }
+
+    .adm-filter-bar {
+        background: #f0fdf9;
+        border-bottom: 1px solid #b2ead9;
+        padding: 16px 24px;
+    }
+
+    .filter-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #5a7a6e;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .adm-form-control {
+        border-radius: 7px !important;
+        border: 1.5px solid #b2ead9 !important;
+        font-size: 13px !important;
+        height: 34px !important;
+        color: #2d3a2a !important;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .adm-form-control:focus {
+            border-color: #00c292 !important;
+            box-shadow: 0 0 0 3px rgba(0,194,146,0.15) !important;
+        }
+
+    .btn-adm-search {
+        background: linear-gradient(135deg, #00c292, #00875a);
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 7px;
+        height: 34px;
+        padding: 0 18px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        white-space: nowrap;
+    }
+
+        .btn-adm-search:hover { opacity: 0.88; color: #fff; }
+
+    .btn-adm-clear {
+        background: #fff;
+        border: 1.5px solid #b2ead9;
+        color: #00875a;
+        font-weight: 600;
+        border-radius: 7px;
+        height: 34px;
+        padding: 0 12px;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-adm-clear:hover { background: #e0f5ef; color: #00875a; }
+
+    .btn-adm-new {
+        background: #fff;
+        color: #00875a;
+        font-weight: 700;
+        border-radius: 7px;
+        height: 34px;
+        padding: 0 16px;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        white-space: nowrap;
+    }
+
+        .btn-adm-new:hover { background: #e0f5ef; color: #00875a; text-decoration: none; }
+
+    .adm-stats-bar {
+        display: flex;
+        gap: 12px;
+        padding: 12px 24px;
+        background: #f0fdf9;
+        border-bottom: 1px solid #b2ead9;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .stat-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fff;
+        border: 1px solid #b2ead9;
+        border-radius: 20px;
+        padding: 4px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #00875a;
+    }
+
+        .stat-chip .stat-count {
+            background: #00c292;
+            color: #fff;
+            border-radius: 10px;
+            padding: 1px 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+    .adm-table-wrap {
+        padding: 16px 24px 20px;
+        overflow-x: auto;
+    }
+
+    .adm-alert {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 12px 24px 0;
+    }
+
+    .adm-alert-success {
+        background: #e0f5ef;
+        color: #006644;
+        border: 1px solid #b2ead9;
+    }
+
+    .adm-alert-danger {
+        background: #fdecea;
+        color: #c0392b;
+        border: 1px solid #f5c6c2;
+    }
+
+    /* Status badges */
+    .badge-active {
+        background: #e0f5ef;
+        color: #006644;
+        border: 1px solid #b2ead9;
+        border-radius: 12px;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .badge-inactive {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f9e4b0;
+        border-radius: 12px;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .badge-death {
+        background: #fdecea;
+        color: #c0392b;
+        border: 1px solid #f5c6c2;
+        border-radius: 12px;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* Patient registry table */
+    #patTable {
+        width: 100%;
+    }
+
+        #patTable thead tr {
+            background: #00875a;
+            color: #fff;
+        }
+
+        #patTable thead th {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 10px 12px;
+            border: none !important;
+            white-space: nowrap;
+        }
+
+        #patTable tbody tr:hover {
+            background: #f0fdf9 !important;
+        }
+
+        #patTable tbody td {
+            font-size: 13px;
+            padding: 8px 12px;
+            vertical-align: middle;
+            color: #2d3a2a;
+            border-color: #b2ead9 !important;
+        }
+
+    .hrn-badge {
+        background: #e0f5ef;
+        color: #006644;
+        border: 1px solid #b2ead9;
+        border-radius: 6px;
+        padding: 2px 9px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .folder-badge {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f9e4b0;
+        border-radius: 6px;
+        padding: 2px 9px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    /* Pager */
+    .adm-pager {
+        padding: 12px 24px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-top: 1px solid #b2ead9;
+    }
+
+    .adm-pager .page-info {
+        font-size: 12px;
+        color: #5a7a6e;
+        font-weight: 600;
+    }
+
+    .adm-pager .pagination > li > a,
+    .adm-pager .pagination > li > span {
+        border-color: #b2ead9;
+        color: #00875a;
+        font-size: 12px;
+        padding: 4px 10px;
+    }
+
+    .adm-pager .pagination > .active > a,
+    .adm-pager .pagination > .active > span {
+        background: #00c292 !important;
+        border-color: #00875a !important;
+        color: #fff !important;
+    }
+
+    .adm-pager .pagination > li > a:hover {
+        background: #e0f5ef;
+        border-color: #b2ead9;
+        color: #006644;
+    }
+
+    /* Dialog */
+    #view1 .ui-dialog-titlebar {
+        background: linear-gradient(135deg, #00875a, #00c292) !important;
+        color: #fff !important;
+        border-radius: 8px 8px 0 0;
+    }
+</style>
+
+<form action="/Hospital_Patients/Index" method="get">    <div class="adm-card hidden-print">
+        <div class="adm-card-header">
+            <h4>
+                <span class="glyphicon glyphicon-user" style="margin-right:8px;"></span>
+                Patient Registry
+            </h4>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+<a class="btn-adm-new lnkCreate" href="/Hospital_Patients/Create">+ New Registration</a>                <span class="header-meta">
+                    <span class="glyphicon glyphicon-calendar" style="margin-right:4px;"></span>
+                    Saturday, 05 December 2026
+                </span>
+            </div>
+        </div>
+
+        <div class="adm-filter-bar">
+            <div class="row">
+                <div class="col-md-2 col-sm-6">
+                    <span class="filter-label">
+                        <span class="glyphicon glyphicon-barcode" style="margin-right:4px;color:#00c292;"></span>
+                        Hosp. No.
+                    </span>
+                    <input class="form-control adm-form-control" id="HospNo" name="HospNo" placeholder="HRN..." type="text" value="" />
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <span class="filter-label">
+                        <span class="glyphicon glyphicon-search" style="margin-right:4px;color:#00c292;"></span>
+                        Phone / Surname / Names
+                    </span>
+                    <input class="form-control adm-form-control" id="SearchString" name="SearchString" placeholder="Search..." type="text" value="jibril abdullahi" />
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <span class="filter-label">
+                        <span class="glyphicon glyphicon-tag" style="margin-right:4px;color:#00c292;"></span>
+                        Category
+                    </span>
+                    <select class="form-control adm-form-control" id="PStatues" name="Category"><option value="">-- All Categories --</option>
+<option value="New">New</option>
+<option value="Old">Old</option>
+<option value="New + Antenental">New + Antenental</option>
+<option value="Old + Antenental">Old + Antenental</option>
+<option value="Duplicate">Duplicate</option>
+</select>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <span class="filter-label">
+                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:4px;color:#00c292;"></span>
+                        Patient Status
+                    </span>
+                    <select class="form-control adm-form-control" id="Status" name="Status"><option value="">-- All Statuses --</option>
+<option value="Confirmed">Active</option>
+<option value="Not Active">Not Active</option>
+<option value="Death">Death</option>
+</select>
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <span class="filter-label">
+                        <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                        From
+                    </span>
+                    <input class="form-control adm-form-control" id="DateFrom" name="DateFrom" type="date" value="" />
+                </div>
+                <div class="col-md-2 col-sm-6">
+                    <span class="filter-label">
+                        <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                        To
+                    </span>
+                    <input class="form-control adm-form-control" id="DateTo" name="DateTo" type="date" value="" />
+                </div>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:6px;">
+                <button type="submit" class="btn-adm-search">
+                    <span class="glyphicon glyphicon-search"></span> Search
+                </button>
+                <a href="/Hospital_Patients/Index" class="btn-adm-clear" title="Clear filters">
+                    <span class="glyphicon glyphicon-refresh"></span> Clear
+                </a>
+            </div>
+        </div>
+
+    </div>
+</form>
+<div class="adm-card">
+    <div class="adm-table-wrap">
+            <table id="patTable" class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th style="width:40px; text-align:center;">#</th>
+                        <th>Status</th>
+                        <th>Hosp. No</th>
+                        <th>Surname</th>
+                        <th>Other Names</th>
+                        <th>Phone Number</th>
+                        <th>Folder Location</th>
+                        <th style="text-align:center; width:60px;">Photo</th>
+                        <th>Program</th>
+                        <th>Org.</th>
+                        <th>Recorded By</th>
+                        <th>Date Recorded</th>
+                        <th style="text-align:center; width:160px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">1</td>
+
+                            <td>
+                                    <span class="badge-inactive">
+                                        <span class="glyphicon glyphicon-ban-circle" style="margin-right:3px;"></span>
+                                        Temporary
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">TMP5673</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                IBRAHIM
+                            </td>
+
+                            <td>
+                                JIBRIL ABDULLAHI
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                09036125983
+                            </td>
+
+                            <td>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                ladi@dash.com
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                1/13/2023
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">2</td>
+
+                            <td>
+                                    <span class="badge-active">
+                                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:3px;"></span>
+                                        Active
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">813243</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                JIBRIL
+                            </td>
+
+                            <td>
+                                ABDULLAHI
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                09066795646
+                            </td>
+
+                            <td>
+                                    <span class="folder-badge">
+                                        <span class="glyphicon glyphicon-folder-open" style="margin-right:3px;"></span>
+                                        GENERAL SURGERY
+                                    </span>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                TANKO ADAMU(tanko@gmail.com)
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                3/22/2026
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+<a class="lnkCreate glyphicon glyphicon-edit btn btn-warning btn-xs" href="/Hospital_Patients/Edit/1020211" title="Update Patient Info"> </a><a class="lnkCreate glyphicon glyphicon-folder-open btn btn-success btn-xs" href="/PatientFolderStatus/Create?HRN=813243" title="Update Folder Location"> </a><a class="lnkCreate glyphicon glyphicon-calendar btn btn-info btn-xs" href="/Appointments/Create?HRN=813243" title="Book Appointment"> </a><a class="glyphicon glyphicon-info-sign btn btn-danger btn-xs" href="/Hospital_Patients/Details/1020211" title="See Detail"> </a><a class="glyphicon glyphicon-file btn btn-warning btn-xs" href="/Hospital_Patients/OpenFile/1020211" title="Open File"> </a><a class="glyphicon glyphicon-camera btn btn-danger btn-xs" href="/Hospital_Patients/Photo/1020211" title="Take Photo"> </a><a class="lnkCreate glyphicon glyphicon-plus-sign btn btn-info btn-xs" href="/Admissions/Create?HRN=813243" title="Admit Patient"> </a><a class="glyphicon glyphicon-heart btn btn-success btn-xs" href="/AncPatients/Open?HRN=813243" title="Open ANC Card"> </a>                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">3</td>
+
+                            <td>
+                                    <span class="badge-active">
+                                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:3px;"></span>
+                                        Active
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">803658</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                JIBRIL
+                            </td>
+
+                            <td>
+                                ABDULLAHI 
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                08133270568
+                            </td>
+
+                            <td>
+                                    <span class="folder-badge">
+                                        <span class="glyphicon glyphicon-folder-open" style="margin-right:3px;"></span>
+                                        ECOC CLINIC
+                                    </span>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                PRINCIPAL PRIMARY NHIS
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                Nuhu Abdullahi I(abdullahiinuhu@gmail.com)
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                10/13/2025
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+<a class="lnkCreate glyphicon glyphicon-edit btn btn-warning btn-xs" href="/Hospital_Patients/Edit/995298" title="Update Patient Info"> </a><a class="lnkCreate glyphicon glyphicon-folder-open btn btn-success btn-xs" href="/PatientFolderStatus/Create?HRN=803658" title="Update Folder Location"> </a><a class="lnkCreate glyphicon glyphicon-calendar btn btn-info btn-xs" href="/Appointments/Create?HRN=803658" title="Book Appointment"> </a><a class="glyphicon glyphicon-info-sign btn btn-danger btn-xs" href="/Hospital_Patients/Details/995298" title="See Detail"> </a><a class="glyphicon glyphicon-file btn btn-warning btn-xs" href="/Hospital_Patients/OpenFile/995298" title="Open File"> </a><a class="glyphicon glyphicon-camera btn btn-danger btn-xs" href="/Hospital_Patients/Photo/995298" title="Take Photo"> </a><a class="lnkCreate glyphicon glyphicon-plus-sign btn btn-info btn-xs" href="/Admissions/Create?HRN=803658" title="Admit Patient"> </a><a class="glyphicon glyphicon-heart btn btn-success btn-xs" href="/AncPatients/Open?HRN=803658" title="Open ANC Card"> </a>                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">4</td>
+
+                            <td>
+                                    <span class="badge-active">
+                                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:3px;"></span>
+                                        Active
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">800649</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                JIBRIL
+                            </td>
+
+                            <td>
+                                ABDULLAHI
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                08067862119
+                            </td>
+
+                            <td>
+                                    <span class="folder-badge">
+                                        <span class="glyphicon glyphicon-folder-open" style="margin-right:3px;"></span>
+                                        Health Record
+                                    </span>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                Lantana Ibrahim(lantana@dash.com)
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                1/19/2021
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+<a class="lnkCreate glyphicon glyphicon-edit btn btn-warning btn-xs" href="/Hospital_Patients/Edit/231551" title="Update Patient Info"> </a><a class="lnkCreate glyphicon glyphicon-folder-open btn btn-success btn-xs" href="/PatientFolderStatus/Create?HRN=800649" title="Update Folder Location"> </a><a class="lnkCreate glyphicon glyphicon-calendar btn btn-info btn-xs" href="/Appointments/Create?HRN=800649" title="Book Appointment"> </a><a class="glyphicon glyphicon-info-sign btn btn-danger btn-xs" href="/Hospital_Patients/Details/231551" title="See Detail"> </a><a class="glyphicon glyphicon-file btn btn-warning btn-xs" href="/Hospital_Patients/OpenFile/231551" title="Open File"> </a><a class="glyphicon glyphicon-camera btn btn-danger btn-xs" href="/Hospital_Patients/Photo/231551" title="Take Photo"> </a><a class="lnkCreate glyphicon glyphicon-plus-sign btn btn-info btn-xs" href="/Admissions/Create?HRN=800649" title="Admit Patient"> </a><a class="glyphicon glyphicon-heart btn btn-success btn-xs" href="/AncPatients/Open?HRN=800649" title="Open ANC Card"> </a>                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">5</td>
+
+                            <td>
+                                    <span class="badge-active">
+                                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:3px;"></span>
+                                        Active
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">750832</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                MOHAMMAD 
+                            </td>
+
+                            <td>
+                                JIBRIL ABDULLAHI
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                08067573434
+                            </td>
+
+                            <td>
+                                    <span class="folder-badge">
+                                        <span class="glyphicon glyphicon-folder-open" style="margin-right:3px;"></span>
+                                        Health Record
+                                    </span>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                Retainership
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                FEDERAL INLAND REVENUE LAFIA
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                NHJS NHIS(nhis@gmail.com)
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                9/22/2023
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+<a class="lnkCreate glyphicon glyphicon-edit btn btn-warning btn-xs" href="/Hospital_Patients/Edit/637230" title="Update Patient Info"> </a><a class="lnkCreate glyphicon glyphicon-folder-open btn btn-success btn-xs" href="/PatientFolderStatus/Create?HRN=750832" title="Update Folder Location"> </a><a class="lnkCreate glyphicon glyphicon-calendar btn btn-info btn-xs" href="/Appointments/Create?HRN=750832" title="Book Appointment"> </a><a class="glyphicon glyphicon-info-sign btn btn-danger btn-xs" href="/Hospital_Patients/Details/637230" title="See Detail"> </a><a class="glyphicon glyphicon-file btn btn-warning btn-xs" href="/Hospital_Patients/OpenFile/637230" title="Open File"> </a><a class="glyphicon glyphicon-camera btn btn-danger btn-xs" href="/Hospital_Patients/Photo/637230" title="Take Photo"> </a><a class="lnkCreate glyphicon glyphicon-plus-sign btn btn-info btn-xs" href="/Admissions/Create?HRN=750832" title="Admit Patient"> </a><a class="glyphicon glyphicon-heart btn btn-success btn-xs" href="/AncPatients/Open?HRN=750832" title="Open ANC Card"> </a>                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">6</td>
+
+                            <td>
+                                    <span class="badge-active">
+                                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:3px;"></span>
+                                        Active
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">610521</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                JIBRIL
+                            </td>
+
+                            <td>
+                                ABDULLAHI YARO
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                09066311395
+                            </td>
+
+                            <td>
+                                    <span class="folder-badge">
+                                        <span class="glyphicon glyphicon-folder-open" style="margin-right:3px;"></span>
+                                        Health Record
+                                    </span>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                oliver@dash.com
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                7/24/2019
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+<a class="lnkCreate glyphicon glyphicon-edit btn btn-warning btn-xs" href="/Hospital_Patients/Edit/48387" title="Update Patient Info"> </a><a class="lnkCreate glyphicon glyphicon-folder-open btn btn-success btn-xs" href="/PatientFolderStatus/Create?HRN=610521" title="Update Folder Location"> </a><a class="lnkCreate glyphicon glyphicon-calendar btn btn-info btn-xs" href="/Appointments/Create?HRN=610521" title="Book Appointment"> </a><a class="glyphicon glyphicon-info-sign btn btn-danger btn-xs" href="/Hospital_Patients/Details/48387" title="See Detail"> </a><a class="glyphicon glyphicon-file btn btn-warning btn-xs" href="/Hospital_Patients/OpenFile/48387" title="Open File"> </a><a class="glyphicon glyphicon-camera btn btn-danger btn-xs" href="/Hospital_Patients/Photo/48387" title="Take Photo"> </a><a class="lnkCreate glyphicon glyphicon-plus-sign btn btn-info btn-xs" href="/Admissions/Create?HRN=610521" title="Admit Patient"> </a><a class="glyphicon glyphicon-heart btn btn-success btn-xs" href="/AncPatients/Open?HRN=610521" title="Open ANC Card"> </a>                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="sno-cell" style="color:#5a7a6e; font-weight:700; font-size:12px; text-align:center;">7</td>
+
+                            <td>
+                                    <span class="badge-active">
+                                        <span class="glyphicon glyphicon-ok-circle" style="margin-right:3px;"></span>
+                                        Active
+                                    </span>
+                            </td>
+
+                            <td>
+                                <span class="hrn-badge">216163-3</span>
+                            </td>
+
+                            <td style="font-weight:600;">
+                                
+                            </td>
+
+                            <td>
+                                Agabi Jibril Abdullahi
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px;">
+                                <span class="glyphicon glyphicon-phone" style="margin-right:4px;color:#00c292;"></span>
+                                08036940006
+                            </td>
+
+                            <td>
+                                    <span class="folder-badge">
+                                        <span class="glyphicon glyphicon-folder-open" style="margin-right:3px;"></span>
+                                        Health Record
+                                    </span>
+                            </td>
+
+                            <td style="text-align:center;">
+                                    <span class="glyphicon glyphicon-user" style="font-size:24px; color:#b2ead9;"></span>
+                            </td>
+
+                            <td style="font-size:12px;">
+                                ORDINARY PATIENT
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                
+                            </td>
+
+                            <td style="font-size:12px; color:#5a7a6e;">
+                                TANKO ADAMU(Tanko@dash.com)
+                            </td>
+
+                            <td style="white-space:nowrap; font-size:12px; color:#5a7a6e;">
+                                <span class="glyphicon glyphicon-calendar" style="margin-right:4px;color:#00c292;"></span>
+                                10/24/2019
+                            </td>
+
+                            <td style="text-align:center;">
+                                <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+<a class="lnkCreate glyphicon glyphicon-edit btn btn-warning btn-xs" href="/Hospital_Patients/Edit/87943" title="Update Patient Info"> </a><a class="lnkCreate glyphicon glyphicon-folder-open btn btn-success btn-xs" href="/PatientFolderStatus/Create?HRN=216163-3" title="Update Folder Location"> </a><a class="lnkCreate glyphicon glyphicon-calendar btn btn-info btn-xs" href="/Appointments/Create?HRN=216163-3" title="Book Appointment"> </a><a class="glyphicon glyphicon-info-sign btn btn-danger btn-xs" href="/Hospital_Patients/Details/87943" title="See Detail"> </a><a class="glyphicon glyphicon-file btn btn-warning btn-xs" href="/Hospital_Patients/OpenFile/87943" title="Open File"> </a><a class="glyphicon glyphicon-camera btn btn-danger btn-xs" href="/Hospital_Patients/Photo/87943" title="Take Photo"> </a><a class="lnkCreate glyphicon glyphicon-plus-sign btn btn-info btn-xs" href="/Admissions/Create?HRN=216163-3" title="Admit Patient"> </a><a class="glyphicon glyphicon-heart btn btn-success btn-xs" href="/AncPatients/Open?HRN=216163-3" title="Open ANC Card"> </a>                                </div>
+                            </td>
+                        </tr>
+                </tbody>
+            </table>
+    </div>
+
+    <div class="adm-pager hidden-print">
+        <span class="page-info">
+            Page 1 of 1
+        </span>
+        <div class="pagination-container"><ul class="pagination"><li class="active"><a>1</a></li></ul></div>
+    </div>
+</div>
+
+<div id="view1" style="display:none;"></div>
+
+
+                <!-- .right-sidebar -->
+                <div class=" hidden-print right-sidebar">
+                    <div class="slimscrollright">
+                        <div class="rpanel-title"> Service Panel <span><i class="ti-close right-side-toggle"></i></span> </div>
+                        <div class="r-panel-body">
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- /.right-sidebar -->
+            </div>
+            <!-- /.container-fluid -->
+            <footer class="hidden-print footer text-center"> 2026 &copy; <a href="http://www.osoftint.com" target="_blank">OSOFT INTEGRATED RESOURCES LTD</a> </footer>
+        </div>
+        <!-- /#page-wrapper -->
+    </div>
+    <!-- /#wrapper -->
+    <!-- jQuery -->
+    
+    <!-- Bootstrap Core JavaScript -->
+    <script src="/ConsultScripts/bootstrap.min.js"></script>
+    <script src="/Custom Script and css/bootstrap/dist/js/tether.min.js"></script>
+    
+    <script src="/Custom Script and css/plugins/bower_components/bootstrap-extension/js/bootstrap-extension.min.js"></script>
+    <!-- Menu Plugin JavaScript -->
+    <script src="/Custom Script and css/plugins/bower_components/sidebar-nav/dist/sidebar-nav.min.js"></script>
+    <!--slimscroll JavaScript -->
+    <script src="/Custom Script and css/js/jquery.slimscroll.js"></script>
+    <!--Wave Effects -->
+    <script src="/Custom Script and css/js/waves.js"></script>
+    <!--Morris JavaScript -->
+    <script src="/Custom Script and css/plugins/bower_components/raphael/raphael-min.js"></script>
+    <script src="/Custom Script and css/plugins/bower_components/morrisjs/morris.js"></script>
+    <!-- Sparkline chart JavaScript -->
+    <script src="/Custom Script and css/plugins/bower_components/jquery-sparkline/jquery.sparkline.min.js"></script>
+    <!-- jQuery peity -->
+    <script src="/Custom Script and css/plugins/bower_components/peity/jquery.peity.min.js"></script>
+    <script src="/Custom Script and css/plugins/bower_components/peity/jquery.peity.init.js"></script>
+    <!-- Custom Theme JavaScript -->
+    <script src="/Custom Script and css/js/custom.min.js"></script>
+    <script src="/Custom Script and css/js/dashboard1.js"></script>
+    <script src="/Scripts/jquery.webcam.js"></script>
+    <!--Style Switcher -->
+    <script src="/Custom Script and css/plugins/bower_components/styleswitcher/jQuery.style.switcher.js"></script>
+
+    <script src="/ConsultScripts/jquery-1.10.2.min.js"></script>
+    <script src="/ConsultScripts/jquerry-ui-min.js"></script>
+    <script src="/ConsultScripts/bootstrap.min.js"></script>
+    <script src="/ConsultScripts/canvas.js"></script>
+    <script src="/ConsultScripts/index.js"></script>
+    
+
+    <script src="/Scripts/Sweetalert.js"></script>
+    <script src="/Scripts/general.js"></script>
+    <script src="/Scripts/Alert.js"></script>
+
+    <script src="/Content/DataTable/Js/jquery.dataTables.min.js"></script>
+    <script src="/Content/DataTable/Js/dataTables.buttons.min.js"></script>
+    <script src="/Content/DataTable/Js/jszip.min.js"></script>
+    <script src="/Content/DataTable/Js/pdfmake.min.js"></script>
+    <script src="/Content/DataTable/Js/vfs_fonts.js"></script>
+    <script src="/Content/DataTable/Js/buttons.html5.min.js"></script>
+    <script src="/Content/DataTable/Js/buttons.print.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#example').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+        });
+    </script>
+
+    
+        <script src="/Scripts/jquery.signalR-2.4.3.min.js"></script>
+        <script src="/signalr/hubs"></script>
+
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var url = "";
+            $("#view1").dialog({
+                title: '',
+                autoOpen: false,
+                width: "auto",
+                modal: true,
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").show();
+                    $(".ui-dialog-titlebar").css({
+                        'background': 'linear-gradient(135deg, #00875a, #00c292)',
+                        'color': 'white',
+                        'border-radius': '8px 8px 0 0'
+                    });
+                    $(".ui-dialog-titlebar-close").css({ 'color': '#fff' });
+                    $(this).html(
+                        '<div style="text-align:center;padding:40px;">' +
+                        '<span class="glyphicon glyphicon-refresh" style="font-size:26px;color:#00c292;"></span>' +
+                        '<p style="margin-top:10px;color:#5a7a6e;">Loading...</p></div>'
+                    );
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Close": function () { $(this).dialog("close"); }
+                }
+            });
+
+            $(".lnkCreate").on("click", function (e) {
+                e.preventDefault();
+                url = $(this).attr('href');
+                $("#view1").dialog("open");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

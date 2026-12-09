@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="../plugins/images/favicon.png">
+    <title>FEDERAL UNIVERSITY TEACHING HOSPITAL, LAFIA Hospital Management System</title>
+    <!-- Bootstrap Core CSS -->
+
+    <link href="/ConsultScripts/bootstrap.css" rel="stylesheet" />
+    <link href="/ConsultScripts/juerry_ui.css" rel="stylesheet" />
+    <link href="/Custom Script and css/plugins/bower_components/bootstrap-extension/css/bootstrap-extension.css" rel="stylesheet">
+    <!-- Menu CSS -->
+    <link href="/Custom Script and css/plugins/bower_components/sidebar-nav/dist/sidebar-nav.min.css" rel="stylesheet">
+    <!-- morris CSS -->
+    <link href="/Custom Script and css/plugins/bower_components/morrisjs/morris.css" rel="stylesheet">
+    <!-- animation CSS -->
+    <link href="/Custom Script and css/css/animate.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/Custom Script and css/css/style.min.css" rel="stylesheet">
+
+    <!-- color CSS -->
+    <link href="/Custom Script and css/css/colors/green-dark.css" id="theme" rel="stylesheet">
+
+    <link href="/Content/DataTable/CSS/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="/Content/DataTable/CSS/buttons.dataTables.min.css" rel="stylesheet" />
+    <style>
+        .required:after {
+            content: "*";
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+
+
+    
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body>
+    <!-- Preloader -->
+    
+    <div id="wrapper">
+        <nav class="navbar navbar-default navbar-static-top m-b-0 hidden-print">
+            <div class="navbar-header">
+                <a class="navbar-toggle hidden-sm hidden-md hidden-lg " href="javascript:void(0)" data-toggle="collapse" data-target=".navbar-collapse"><i class="ti-menu"></i></a>
+                <div class="top-left-part"><a class="logo" href="/Home/Index"><b><img src="/Content/images/Dash.jpg" alt="home" width="50" height="50" /></b><span class="hidden-xs"><strong> FUTHL</strong></span></a></div>
+                <ul class="nav navbar-top-links navbar-left hidden-xs">
+                    <li><a href="javascript:void(0)" class="open-close hidden-xs waves-effect waves-light"><i class="icon-arrow-left-circle ti-menu"></i></a></li>
+                            <li class="dropdown">
+                                <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#">Report</a>
+                                <ul class="dropdown-menu dropdown-user animated flipInY">
+                                    <li> <a href="/CancerRegister/dashboard" class="waves-effect"><i class="p-r-10"></i> <span class="hide-menu">Cancer Register</span></a> </li>
+                                    
+                                </ul>
+                                <!-- /.dropdown-user -->
+                            </li>
+                </ul>
+                <ul class="nav navbar-top-links navbar-right pull-right">
+
+
+
+
+
+
+                    <!-- /.dropdown -->
+                    
+                    
+                    <!-- /.dropdown-tasks -->
+                    
+                    <!-- /.dropdown -->
+                    <li class="dropdown">
+                        <a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#"> <b class="hidden-xs">Hello! DOCTOR DOCTOR</b> </a>
+                        <ul class="dropdown-menu dropdown-user animated flipInY">
+                                <li><a href="/Staffs/Profile"><i class="ti-user"></i>  My Profile</a></li>
+
+                                <li><a href="/DoctorRooms/Create"><i class="ti-settings"></i> Change Room</a></li>
+                            <li><a href="/Manage/ChangePassword"><i class="ti-settings"></i> Change Password</a></li>
+                            <li><a href="/Account/LogOff"><i class="fa fa-power-off"></i>  Logout</a></li>
+                        </ul>
+                        <!-- /.dropdown-user -->
+                    </li>
+                    <!-- /.dropdown -->
+                </ul>
+            </div>
+            <!-- /.navbar-header -->
+            <!-- /.navbar-top-links -->
+            <!-- /.navbar-static-side -->
+        </nav>
+
+
+
+
+
+        <!-- Left navbar-header -->
+            <div class="navbar-default sidebar hidden-print" role="navigation">
+                <div class="sidebar-nav navbar-collapse slimscrollsidebar">
+                    <ul class="nav" id="side-menu">
+                        <li class="sidebar-search hidden-sm hidden-md hidden-lg">
+                            <!-- input-group -->
+                            
+                            <!-- /input-group -->
+                        </li>
+                        
+
+                            <li> <a href="/Chat/Index" class="waves-effect"><i class="ti-comment-alt p-r-10"></i> <span class="hide-menu">Chat<span class="label label-rouded label-danger pull-right">0</span></span></a> </li>
+                            <li> <a href="/Supports/Index" class="waves-effect"><i class="ti-support p-r-10"></i> <span class="hide-menu">Support<span class="label label-rouded label-danger pull-right"></span></span></a> </li>
+<li> <a href="/home/IndexClinic" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">Dashboard</span></a> </li>
+<li> <a href="/PatientFolderStatus/IndexClinic" class="waves-effect"><i class="ti-user p-r-10"></i> <span class="hide-menu">Patient Seen</span></a> </li>
+<li> <a href="/REFERRALs/indexdoc" class="waves-effect"><i class="ti-user p-r-10"></i> <span class="hide-menu">Refferals</span></a> </li>
+<li><a href="/PaymentVeri/IndexRefund">Patient Refunds</a></li>
+<li><a href="/Consent_To_Operation/Index">Consent Forms</a></li>
+<li>
+    <a href="/Consulationfiles/IndexDoc" class="waves-effect"><i class="icon-people p-r-10"></i> <span class="hide-menu">Patients List<span class="label label-rouded label-danger pull-right">1</span></span></a>
+</li>
+
+    <li>
+        <a href="#" class="waves-effect"><i data-icon="F" class="linea-icon linea-software fa-fw"></i> <span class="hide-menu">Admission|Discharge<span class="fa arrow"></span></span></a>
+        <ul class="nav nav-second-level">
+            <li> <a href="/Admissions/Index">Admitted<span class="label label-rouded label-primary pull-right">39</span></a></li>
+            <li> <a href="/Admissions/History">Admission History</a></li>
+            <li> <a href="/DischargeSummaries/Index">Discharge Report<span class="label label-rouded label-warning pull-right"></span></a></li>
+
+        </ul>
+    </li>
+    <li> <a href="/Appointments/DocApp" class="waves-effect"><i class="ti-agenda p-r-10"></i> <span class="hide-menu">Appointment<span class="label label-rouded label-success pull-right">0</span></span></a> </li>
+
+<li>
+    <a href="#" class="waves-effect"><i data-icon="F" class="linea-icon linea-software fa-fw"></i> <span class="hide-menu">Certificates<span class="fa arrow"></span></span></a>
+    <ul class="nav nav-second-level">
+        <li> <a href="/CertofExcuseduties/Index">Excuse Duty</a></li>
+        <li> <a href="/medicalcerts/index">Medical Certificate</a></li>
+        <li> <a href="/CauseofDeaths/index">Cause of Death</a></li>
+        <li> <a href="#">Maternity Level</a></li>
+    </ul>
+</li>
+
+<li> <a href="/GsalesUpgrade/addlab" class="waves-effect"><i class="ti-agenda p-r-10"></i> <span class="hide-menu">Add Payment</span></a> </li>
+
+<li>
+    <a href="/GeneralHistories/History" class="waves-effect"><i class="icon-people p-r-10"></i> <span class="hide-menu">General History</span></a>
+</li>
+<li>
+    <a href="/Followup_Visits/Indexreport" class="waves-effect"><i class="glyphicon glyphicon-circle-arrow-up p-r-10"></i> <span class="hide-menu">O&G Followup</span></a>
+</li>
+<li> <a href="/PatientDiagnosis/IndexSearch" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">Diagnosis</span></a> </li>
+<li> <a href="/LabTests/Index" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">Laboratory</span></a> </li>
+<li> <a href="/Drugs/Index" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">Pharmacy</span></a> </li>
+<li> <a href="/Imagings/IndexPro" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">X-ray</span></a> </li>
+<li> <a href="/Procedures/Index" class="waves-effect"><i class="ti-dashboard p-r-10"></i> <span class="hide-menu">Procedures</span></a> </li>
+<li>
+    <a href="#" class="waves-effect"><i data-icon="F" class="linea-icon linea-software fa-fw"></i> <span class="hide-menu">ECG/ECHO REPORTING<span class="fa arrow"></span></span></a>
+    <ul class="nav nav-second-level">
+        <li><a href="/ECGRequests/Index">Update Result</a></li>
+        <li><a href="/ECGRequests/IndexProcess">View Result</a></li>
+    </ul>
+</li>
+
+                            <li class="hidden-print"><a href="/Account/LogOff"><i class="fa fa-power-off"></i>  Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        <!-- Left navbar-header end -->
+        <!-- Page Content -->
+        <div id="page-wrapper">
+            <div class="container-fluid">
+                <marquee width="60%" direction="left" height="50px" style="color:red; font-weight:bold;font-size:20px">
+                    
+                </marquee>
+                
+
+
+
+<style>
+    /* ============================================
+       EMR Professional Consultation Style
+       Healthcare-Focused Design (On-Premise)
+       Using Unicode & CSS Icons (No External CDN)
+       ============================================ */
+
+    :root {
+        --primary: #00c292;
+        --primary-light: #00c292;
+        --accent: #00796b;
+        --accent-light: #00897b;
+        --danger: #d32f2f;
+        --success: #00c292;
+        --warning: #f57c00;
+        --info: #1976d2;
+        --light-bg: #eceff1;
+        --border: #b0bec5;
+        --text: #263238;
+        --text-muted: #546e7a;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--light-bg);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+    }
+
+    /* ===== ICON STYLES (Unicode-based) ===== */
+    .icon {
+        margin-right: 6px;
+        font-weight: bold;
+    }
+
+    .btn .icon {
+        margin-right: 4px;
+    }
+
+    .nav-tabs .icon {
+        margin-right: 6px;
+    }
+
+    /* ===== PANELS ===== */
+    .panel {
+        background: white;
+        border: none;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .panel-heading {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: white;
+        padding: 14px 18px;
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: none;
+    }
+
+    .panel-default .panel-heading {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    }
+
+    .panel-primary .panel-heading {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    }
+
+    .panel-warning .panel-heading {
+        background: linear-gradient(135deg, var(--warning) 0%, #e65100 100%);
+    }
+
+    .panel-danger .panel-heading {
+        background: linear-gradient(135deg, var(--danger) 0%, #c62828 100%);
+    }
+
+    .panel-success .panel-heading {
+        background: linear-gradient(135deg, var(--success) 0%, #00c292 100%);
+    }
+
+    .panel-body {
+        padding: 18px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+        border-radius: 3px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        font-size: 11px;
+        transition: all 0.2s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+    .btn-danger {
+        background: var(--danger);
+        color: white;
+    }
+
+        .btn-danger:hover {
+            background: #c62828;
+        }
+
+    .btn-success {
+        background: var(--success);
+        color: white;
+    }
+
+        .btn-success:hover {
+            background: #2e7d32;
+        }
+
+    .btn-warning {
+        background: var(--warning);
+        color: white;
+    }
+
+    .btn-info {
+        background: var(--info);
+        color: white;
+    }
+
+    .btn-xs {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    /* ===== COMPACT MEDICATIONS/INVESTIGATIONS (COMMA SEPARATED) ===== */
+    .compact-inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        align-items: center;
+    }
+
+    .compact-inline-item {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 2px;
+        padding: 2px 4px;
+        background: #f5f5f5;
+        border-radius: 3px;
+        border-left: 2px solid var(--accent);
+        font-size: 11px;
+        max-width: 100%;
+    }
+
+        .compact-inline-item:after {
+            content: ", ";
+            margin: 0 2px;
+        }
+
+        .compact-inline-item:last-child:after {
+            content: "";
+        }
+
+        .compact-inline-item a {
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+            .compact-inline-item a:hover {
+                text-decoration: underline;
+            }
+
+    .compact-inline-item-action {
+        margin-left: 2px;
+    }
+
+    .compact-inline-item-date {
+        color: var(--text-muted);
+        font-size: 9px;
+        margin-left: 2px;
+        white-space: nowrap;
+    }
+
+    /* ===== TABS ===== */
+    .nav-tabs {
+        display: flex;
+        border-bottom: 2px solid var(--border);
+        overflow-x: auto;
+        padding: 0;
+        margin: 0;
+        background: #f9fafb;
+        flex-wrap: wrap;
+    }
+
+        .nav-tabs li {
+            list-style: none;
+        }
+
+        .nav-tabs a {
+            display: block;
+            padding: 12px 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border: none;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+            .nav-tabs a:hover {
+                color: var(--primary);
+                background: rgba(0, 194, 146, 0.05);
+                border-bottom-color: var(--primary);
+            }
+
+            .nav-tabs a.active {
+                color: white;
+                background: var(--primary);
+                border-bottom-color: var(--primary);
+            }
+
+    .tab-content {
+        padding: 18px;
+        background: white;
+    }
+
+    .tab-pane {
+        display: none;
+    }
+
+        .tab-pane.active,
+        .tab-pane.fade.in {
+            display: block;
+            animation: fadeInTab 0.3s ease;
+        }
+
+    @keyframes fadeInTab {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* ===== TABLES ===== */
+    .table {
+        margin: 0;
+        font-size: 12px;
+        border-collapse: collapse;
+    }
+
+        .table thead {
+            background: #eceff1;
+            border-bottom: 2px solid var(--border);
+        }
+
+            .table thead th {
+                padding: 10px 12px;
+                text-align: left;
+                font-weight: 700;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                font-size: 10px;
+            }
+
+        .table tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background-color 0.2s ease;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f5f5f5;
+            }
+
+        .table tbody td {
+            padding: 10px 12px;
+            color: var(--text);
+        }
+
+    /* ===== DATA DISPLAY ===== */
+    .data-item {
+        background: #f5f5f5;
+        padding: 8px;
+        border-radius: 3px;
+        border-left: 3px solid var(--accent);
+        margin: 6px 0;
+        font-size: 12px;
+    }
+
+        .data-item a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+            .data-item a:hover {
+                text-decoration: underline;
+            }
+
+    .alert-block {
+        background: #ffebee;
+        border-left: 3px solid var(--danger);
+        padding: 10px;
+        border-radius: 3px;
+        color: #c62828;
+        font-weight: 600;
+        margin: 6px 0;
+        font-size: 11px;
+    }
+
+    .info-block {
+        background: #e8f5e9;
+        border-left: 3px solid var(--success);
+        padding: 10px;
+        border-radius: 3px;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 10px 0;
+    }
+
+        .info-block strong {
+            color: var(--text);
+        }
+
+    .vitals-section {
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 4px;
+        border-left: 4px solid var(--accent);
+        margin: 10px 0;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    /* ===== FORMS ===== */
+    .form-control {
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 8px 10px;
+        font-size: 12px;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 194, 146, 0.1);
+        }
+
+    .control-label {
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--text);
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        color: white;
+        border: none;
+        padding: 16px 18px;
+    }
+
+        .modal-header .modal-title {
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-header .close {
+            color: white;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+            .modal-header .close:hover {
+                opacity: 1;
+            }
+
+    .modal-body {
+        padding: 18px;
+    }
+
+    .modal-footer {
+        background: #f5f5f5;
+        border-top: 1px solid var(--border);
+        padding: 12px 18px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+        .nav-tabs {
+            overflow-x: auto;
+        }
+
+            .nav-tabs a {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+        .table {
+            font-size: 11px;
+        }
+
+            .table td, .table th {
+                padding: 6px 8px;
+            }
+
+        .btn-xs {
+            padding: 3px 6px;
+            font-size: 9px;
+        }
+
+        .panel-body {
+            padding: 12px;
+        }
+    }
+
+    @media print {
+        .hidden-print {
+            display: none !important;
+        }
+
+        .panel {
+            page-break-inside: avoid;
+        }
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 12px 0;
+    }
+
+    h4, h5 {
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .pull-right {
+        float: right;
+        float: right;
+    }
+</style>
+<!-- PATIENT BIO DATA HEADER -->
+<div class="panel panel-success hidden-print">
+    <div class="panel-heading">
+        <span class="icon">👤</span> Patient Bio Data &emsp;&emsp;
+        <span class="pull-right">
+            <a style="color: white;"><span class="icon">ℹ️</span> OUTPATIENT &emsp;&emsp;&emsp;&emsp;&emsp; <span class="icon">🏥</span> Hosp. No.:</a>
+            803658
+        </span>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-10">
+                <p>
+                    <strong><span class="icon">🆔</span> Patient Name:</strong> <span>JIBRIL ABDULLAHI </span> &emsp;
+                    <strong><span class="icon">♀</span> Sex:</strong> <span>Male</span> &emsp;
+                    <strong><span class="icon">🌍</span> Tribe:</strong> <span>EGGON</span> &emsp;
+                    <strong><span class="icon">💼</span> Occupation:</strong> <span>CIVIL SERVANT.</span> &emsp;
+                    <strong><span class="icon">🏢</span> Employer:</strong> <span>GOVT</span> &emsp;
+                    <strong><span class="icon">📞</span> Phone:</strong> <span>08133270568</span> &emsp;
+                    <strong><span class="icon">📅</span> DOB:</strong> <span>05/05/1996 (Age: 30 Year(s) 7 Month(s) 0 Day(s))</span> &emsp;
+                    <strong><span class="icon">⭐</span> Status:</strong> <span> PRINCIPAL PRIMARY NHIS</span> &emsp;
+                    <strong><span class="icon">👨‍⚕️</span> Consultant:</strong> <span>
+                    </span>
+                </p>
+            </div>
+            <div class="col-md-2">
+                <a class="consult" href="/patients/ViewPhoto?HRN=803658"><span class="btn btn-primary btn-xs"><span class="icon">ℹ️</span> More Info</span></a>
+                <a href="/patients/ViewHistory?HRN=803658" target="_blank"><span class="btn btn-primary btn-xs"><span class="icon">📄</span> History</span></a>
+
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-md-6">
+                <h5><span class="icon">🩺</span> Recent Diagnosis/Assessment</h5>
+                        <span class="compact-inline-item">
+                            <a href="/PatientDiagnosis/edit?id=977628">
+                                <span class="icon">📋</span> <strong>Secondary:</strong> MALARIA
+                                <span style="float: right; color: var(--text-muted);">10/08/2026</span>
+                            </a>
+                        </span>
+                        <span class="compact-inline-item">
+                            <a href="/PatientDiagnosis/edit?id=864669">
+                                <span class="icon">📋</span> <strong>:</strong> medical cert
+                                <span style="float: right; color: var(--text-muted);">13/10/2025</span>
+                            </a>
+                        </span>
+
+                <br />
+                <h5><span class="icon">💊</span> Recent Medications</h5>
+                <div class="compact-inline">
+                            <span class="compact-inline-item">
+
+                                <span class="icon">⚕️</span>
+                                <span>Artemether/Lumefantrine  80/480 Tablet</span>
+                                <span class="compact-inline-item-date">10/08/2026</span>
+
+                            </span>
+                            <span class="compact-inline-item">
+
+                                <span class="icon">⚕️</span>
+                                <span>PARACETAMOL 1G</span>
+                                <span class="compact-inline-item-date">10/08/2026</span>
+
+                            </span>
+                            <span class="compact-inline-item">
+
+                                <span class="icon">⚕️</span>
+                                <span>VIT C 200MG</span>
+                                <span class="compact-inline-item-date">10/08/2026</span>
+
+                            </span>
+                                    </div>
+            </div>
+
+            <div class="col-md-6">
+                    <div style="margin-top: 12px; margin-bottom: 16px;">
+                        <a class="consult" href="/patients/Diagnosis?HRN=803658"><span class="btn btn-primary btn-xs"><span class="icon">🏥</span> New Diagnosis</span></a>
+                        <a class="consult" href="/Patients/StartConsult?Vid=803658"><span class="btn btn-primary btn-xs"><span class="icon">🏥</span> OPD</span></a>
+                        <a class="consult" href="/PadiatricHistoys/create?HRN=803658"><span class="btn btn-danger btn-xs"><span class="icon">👶</span> Pediatric</span></a>
+                        <a class="consult" href="/PregancyDetails/create?HRN=803658"><span class="btn btn-warning btn-xs"><span class="icon">🤰</span> ANC</span></a>
+                        <a class="consult" href="/entexaminations/create?HRN=803658"><span class="btn btn-success btn-xs"><span class="icon">👂</span> ENT</span></a>
+                        <a class="consult" href="/dentalhistories/create?HRN=803658"><span class="btn btn-danger btn-xs"><span class="icon">🦷</span> Dental</span></a>
+                        <a class="consult" href="/eyehistories/create?HRN=803658"><span class="btn btn-primary btn-xs"><span class="icon">👁️</span> Eye</span></a>
+                        <a class="consult" href="/Psychology_Intake_Assesement/Create?HRN=803658"><span class="btn btn-info btn-xs"><span class="icon">🧠</span> Psychology</span></a>
+                        <a class="consult" href="/PsyGeneralhistories/create?HRN=803658"><span class="btn btn-danger btn-xs"><span class="icon">💭</span> Psychiatry</span></a>
+                    </div>
+
+                <h5><span class="icon">🔬</span> Recent Investigations</h5>
+                <div class="compact-inline">
+                            <span class="compact-inline-item">
+                                    <a href="#" title="Requested by: Friday Imoniche  Omolei(omoleifriday@gmail.com)" style="color: var(--danger);">
+                                        <span class="icon">🧪</span>
+                                        <span>Chest (PA/Right Lateral) X-ray</span>
+                                        <span class="compact-inline-item-date">13/10/2025</span>
+                                    </a>
+                                        <a href="/patients/deleteLab?id=1409955"><span class="compact-inline-item-action" title="Delete" style="color:red">✕</span></a>
+                            </span>
+                            <span class="compact-inline-item">
+                                    <a href="#" title="Requested By: Friday Imoniche  Omolei(omoleifriday@gmail.com)">
+                                        <span class="icon">✓</span>
+                                        <span>MP Only</span>
+                                        <span class="compact-inline-item-date">13/10/2025</span>
+                                    </a>
+                            </span>
+                            <span class="compact-inline-item">
+                                    <a href="#" title="Requested by: Friday Imoniche  Omolei(omoleifriday@gmail.com)" style="color: var(--danger);">
+                                        <span class="icon">🧪</span>
+                                        <span>RVS</span>
+                                        <span class="compact-inline-item-date">13/10/2025</span>
+                                    </a>
+                            </span>
+                            <span class="compact-inline-item">
+                                    <a href="#" title="Requested By: Friday Imoniche  Omolei(omoleifriday@gmail.com)">
+                                        <span class="icon">✓</span>
+                                        <span>HCV</span>
+                                        <span class="compact-inline-item-date">13/10/2025</span>
+                                    </a>
+                            </span>
+                            <span class="compact-inline-item">
+                                    <a href="#" title="Requested By: Friday Imoniche  Omolei(omoleifriday@gmail.com)">
+                                        <span class="icon">✓</span>
+                                        <span>HBsAg Test</span>
+                                        <span class="compact-inline-item-date">13/10/2025</span>
+                                    </a>
+                            </span>
+                                    </div>
+
+
+                    <h5 style="margin-top: 12px;"><span class="icon">❤️</span> Latest Vital Signs</h5>
+                    <div class="vitals-section">
+                        <strong><span class="icon">🌡️</span> Temp:</strong> 0.00°C &emsp;
+                        <strong><span class="icon">⚖️</span> Wgt:</strong> 0.00 Kg &emsp;
+                        <strong><span class="icon">📏</span> Hgt:</strong> 0.00 M &emsp;
+                        <strong><span class="icon">📊</span> BMI:</strong>  Kg/M² &emsp;
+                        <strong><span class="icon">🩸</span> BP:</strong> 110/90 mmHg &emsp;
+                        <strong><span class="icon">💨</span> RR:</strong> 0.00 Cycles/Min &emsp;
+                        <strong><span class="icon">💓</span> Pulse:</strong> 87.00 Beat/Min
+                    </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONSULTATION TABS -->
+<div class="panel panel-primary">
+    <div class="panel-heading"><span class="icon">📋</span> Patient Medical Information | Consultation Index</div>
+    <div class="panel-body">
+        <ul class="nav nav-tabs tab">
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#History"><span class="icon">📜</span> Medical History</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#VitalSign"><span class="icon">❤️</span> Vital Signs</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#LabTest"><span class="icon">🧬</span> Investigations</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Medication"><span class="icon">💊</span> Prescription</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Physio"><span class="icon">🏋️</span> Physiotherapy</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#uploads"><span class="icon">☁️</span> Uploads</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Plan"><span class="icon">📝</span> Plans</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Procedure"><span class="icon">⚕️</span> Procedure</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#App"><span class="icon">📅</span> Appointment</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#Observation"><span class="icon">📊</span> Charts</a></li>
+            <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#wardround"><span class="icon">🏨</span> Ward Round</a></li>
+        </ul>
+    </div>
+    <div id="myTabContent" class="tab-content">
+        <!-- ALL ORIGINAL TABS CONTENT PRESERVED BELOW -->
+        <!-- HISTORY TAB -->
+        <div class="tab-pane active" id="History">
+            <div class="panel-group" id="collapse" role="tablist">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="panel panel-warning">
+                            <div class="panel-heading" role="tab">
+                                <h4 class="panel-title">
+                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapse" href="#collapse-two">
+                                        Past Consultation Summaries
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapse-two" class="panel-collapse collapse" role="tabpanel">
+                                <div class="panel-body">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Seen By</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                        <td>10/08/2026 17:56:46 PM</td>
+                                                        <td>DR. MAIFATA SADIQ MU'AZU (teemoh87@gmail.com)</td>
+                                                        <td>
+                                                            <a class="lnkDetail" href="/Generalhistories/GeneralDetail/1320261"><span class="btn btn-primary btn-xs">Detail</span></a>
+
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>13/10/2025 11:11:06 AM</td>
+                                                        <td>NURSE ANNA  ACHISON (achisonann@gmail.com)</td>
+                                                        <td>
+                                                            <a class="lnkDetail" href="/Generalhistories/GeneralDetail/1141288"><span class="btn btn-primary btn-xs">Detail</span></a>
+
+                                                        </td>
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-primary">
+                            <div class="panel-heading" role="tab">
+                                <h4 class="panel-title">
+                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapse" href="#collapse-anchis">
+                                        Antenatal History
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapse-anchis" class="panel-collapse collapse" role="tabpanel">
+                                <div class="panel-body">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="panel panel-primary">
+                            <div class="panel-heading" role="tab">
+                                <h4 class="panel-title">
+                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapse" href="#collapse-five">
+                                        NHIS Referrals
+                                    </a>
+                                </h4>
+                            </div>
+                            <div id="collapse-five" class="panel-collapse collapse" role="tabpanel">
+                                <div class="panel-body">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VITAL SIGNS TAB -->
+        <div class="tab-pane fade" id="VitalSign">
+                <div style="overflow-x: auto;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Date</th>
+                                <th>Temp(°C)</th>
+                                <th>Weight(Kg)</th>
+                                <th>Height(M)</th>
+                                <th>BMI</th>
+                                <th>BP(mmHg)</th>
+                                <th>RR</th>
+                                <th>Pulse</th>
+                                <th>Head Cir</th>
+                                <th>FBS</th>
+                                <th>RBS</th>
+                                <th>By</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td>04:58 PM</td>
+                                    <td>10/08/2026</td>
+                                    <td>0.00</td>
+                                    <td>0.00</td>
+                                    <td>0.00</td>
+                                    <td></td>
+                                    <td>110/90</td>
+                                    <td>0.00</td>
+                                    <td>87.00</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>Nr. john lawrence  atsevgo (atsevgojohn@gmail.com)</td>
+                                    <td>
+                                        <a class="lnkDetail" href="/vital_sign/Details/980229"><span class="btn btn-primary btn-xs">Detail</span></a>
+                                        <a class="lnkDetail" href="/vital_sign/Edit/980229"><span class="btn btn-danger btn-xs">Edit</span></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>11:11 AM</td>
+                                    <td>13/10/2025</td>
+                                    <td>36.30</td>
+                                    <td>0.00</td>
+                                    <td>0.00</td>
+                                    <td></td>
+                                    <td>110/70</td>
+                                    <td>0.00</td>
+                                    <td>0.00</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>NURSE ANNA  ACHISON (achisonann@gmail.com)</td>
+                                    <td>
+                                        <a class="lnkDetail" href="/vital_sign/Details/864598"><span class="btn btn-primary btn-xs">Detail</span></a>
+                                        <a class="lnkDetail" href="/vital_sign/Edit/864598"><span class="btn btn-danger btn-xs">Edit</span></a>
+                                    </td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+
+        <!-- INVESTIGATIONS TAB -->
+        <div class="tab-pane fade" id="LabTest">
+            <div class="panel-group" id="collapseLab" role="tablist">
+                <div class="panel panel-primary">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a role="button" data-toggle="collapse" data-parent="#collapseLab" href="#collapse-nine">
+                                Laboratory Investigations/Results
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-nine" class="panel-collapse collapse in" role="tabpanel">
+                        <div class="panel-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Lab Test</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                <td>HBsAg Test; HCV; RVS; MP Only</td>
+                                                <td>13/10/2025</td>
+                                                <td>
+                                                    <a class="lnkDetailResult" href="/LabTests/print?DateRecorded=2025-10-13&amp;Cid=1141288&amp;HRN=803658"><span class="btn btn-primary btn-xs">OPEN</span></a>
+                                                </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-danger">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapseLab" href="#collapse-ten">
+                                Radiological Investigations/Report
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-ten" class="panel-collapse collapse" role="tabpanel">
+                        <div class="panel-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>X-ray Type</th>
+                                            <th>Diagnosis</th>
+                                            <th>Requested By</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                <td>Chest (PA/Right Lateral) X-ray</td>
+                                                <td></td>
+                                                <td>Friday Imoniche  Omolei(omoleifriday@gmail.com)</td>
+                                                <td>13/10/2025</td>
+                                                <td>
+                                                                                                    </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-warning">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapseLab" href="#collapse-a">
+                                ECG/ECHO/DOPPLER REPORT
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-a" class="panel-collapse collapse" role="tabpanel">
+                        <div class="panel-body">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-success">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapseLab" href="#collapse-b">
+                                Other Investigations
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-b" class="panel-collapse collapse" role="tabpanel">
+                        <div class="panel-body">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-danger">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapseLab" href="#collapse-c">
+                                Investigation Results and Findings
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-c" class="panel-collapse collapse" role="tabpanel">
+                        <div class="panel-body">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEDICATIONS TAB -->
+        <div class="tab-pane fade" id="Medication">
+            <div class="panel-group" id="collapseMed" role="tablist">
+                <div class="panel panel-primary">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a role="button" data-toggle="collapse" data-parent="#collapseMed" href="#collapse-seven">
+                                Pharmaceutical Prescriptions
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-seven" class="panel-collapse collapse in" role="tabpanel">
+                        <div class="panel-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Drug Name</th>
+                                            <th>Dosage</th>
+                                            <th>Description</th>
+                                            <th>Duration</th>
+                                            <th>Status</th>
+                                            <th>Recorded By</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                <td>Artemether/Lumefantrine  80/480 Tablet</td>
+                                                <td>b.d</td>
+                                                <td></td>
+                                                <td>3 Day(s)</td>
+                                                <td>Issued</td>
+                                                <td>DR. MAIFATA SADIQ MU'AZU(teemoh87@gmail.com)</td>
+                                                <td>10/08/2026</td>
+                                                <td>
+                                                    <a class="lnkDetail" href="/Medications/Details/2065946"><span class="btn btn-primary btn-xs">Detail</span></a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>PARACETAMOL 1G</td>
+                                                <td>b.d</td>
+                                                <td></td>
+                                                <td>3 Day(s)</td>
+                                                <td>Issued</td>
+                                                <td>DR. MAIFATA SADIQ MU'AZU(teemoh87@gmail.com)</td>
+                                                <td>10/08/2026</td>
+                                                <td>
+                                                    <a class="lnkDetail" href="/Medications/Details/2065947"><span class="btn btn-primary btn-xs">Detail</span></a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>VIT C 200MG</td>
+                                                <td>b.d</td>
+                                                <td></td>
+                                                <td>5 Day(s)</td>
+                                                <td>Issued</td>
+                                                <td>DR. MAIFATA SADIQ MU'AZU(teemoh87@gmail.com)</td>
+                                                <td>10/08/2026</td>
+                                                <td>
+                                                    <a class="lnkDetail" href="/Medications/Details/2065948"><span class="btn btn-primary btn-xs">Detail</span></a>
+                                                </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-danger">
+                    <div class="panel-heading" role="tab">
+                        <h4 class="panel-title">
+                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#collapseMed" href="#collapse-eight">
+                                Non Pharmaceutical Prescriptions
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="collapse-eight" class="panel-collapse collapse" role="tabpanel">
+                        <div class="panel-body">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHYSIOTHERAPY TAB -->
+        <div class="tab-pane fade" id="Physio">
+        </div>
+
+        <!-- UPLOADS TAB -->
+        <div class="tab-pane fade" id="uploads">
+<form action="/Hospital_Patients/Uploadscan" enctype="multipart/form-data" method="post" role="form"><input name="__RequestVerificationToken" type="hidden" value="0ZX7aYM0ShLQEAUWbBxfgt6TqaKr7LPRbMzHUBzeMARP3e3Ya7-ohFcT1PyFGFvV7TDVSCH5Ay596uILCZuyBKCJ2bao4IR3VcBusVtM4Gu0szskqBOFqgLPcq5_5bRT2r0D70tIheEkQn8ouV0blA2" />                <div class="form-horizontal">
+                    <h5 style="color: var(--primary);">New Upload</h5>
+                    <hr />
+                    
+
+                    <div class="form-group">
+                        <label class="control-label col-md-2 form-label">Upload Type</label>
+                        <div class="col-md-6">
+                            <input name="UploadName" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2 form-label">Upload Scanned File</label>
+                        <div class="col-md-6">
+                            <input type="file" name="File" />
+                            <input type="text" name="HRN" value="803658" style="display:none" />
+                            <input type="hidden" name="Platform" value="General Consult" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Upload File" class="btn btn-primary" />
+                        </div>
+                    </div>
+                </div>
+</form>
+            <hr />
+
+        </div>
+
+        <!-- PLANS TAB -->
+        <div class="tab-pane fade" id="Plan">
+        </div>
+
+        <!-- PROCEDURE TAB -->
+        <div class="tab-pane fade" id="Procedure">
+        </div>
+
+        <!-- APPOINTMENTS TAB -->
+        <div class="tab-pane fade" id="App">
+        </div>
+
+        <!-- CHARTS/OBSERVATION TAB -->
+        <div class="tab-pane fade" id="Observation">
+        </div>
+
+        <!-- WARD ROUND TAB -->
+        <div class="tab-pane fade" id="wardround">
+<form action="/wardroundnotes/Create" class="searchForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="6-1E_RI-BmQr0CTbMUG8BdfvCxDjqjwHVZn3idU_mH3nXQH9Z6oe9_QoPiOamCcsksp6On8YBw3YfjXpwm-krtuVnVlWxviS_B4bpzUkfXkjLHBDhaTQVF9Ptm11ReUMaRIjAO4ZtVWQcOjKwpvPxw2" />                <div class="form-horizontal">
+                    <div class="form-group" style="display:none">
+                        <div class="col-md-4">
+                            <input class="form-control input-sm" id="HRN" name="HRN" readonly="True" type="text" value="803658" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-8">
+                            <input name="Detail" id="inp_htmlcode" type="hidden" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2 form-label">Ward Note Detail</label>
+                        <div class="col-md-8">
+                            <textarea name="editor1" id="textarea-id" class="editorchange form-control" placeholder="Enter ward round details..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2 form-label">Time</label>
+                        <div class="col-md-6">
+                            <input type="time" value="11:00" name="TimeRecorded" required="required" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2 form-label">Team Lead</label>
+                        <div class="col-md-8">
+                            <select class="form-control" id="TeamLead" name="TeamLead"><option value="">Select Team Lead</option>
+<option value="BLESSING ANYUABAGA">BLESSING ANYUABAGA</option>
+<option value="Ikrama Hassan">Ikrama Hassan</option>
+<option value="BETTY MICHAEL">BETTY MICHAEL</option>
+<option value="ABDULLAHI IDRIS">ABDULLAHI IDRIS</option>
+<option value="MUHHAMAD IDRIS FATIMA">MUHHAMAD IDRIS FATIMA</option>
+<option value="ABDURAHAMAN ABDULLAHI MAIKANO">ABDURAHAMAN ABDULLAHI MAIKANO</option>
+<option value="Raymond Osiobe">Raymond Osiobe</option>
+<option value="AGBA  CHRISTIAN T.">AGBA  CHRISTIAN T.</option>
+<option value="OZUZU DARLINGTON">OZUZU DARLINGTON</option>
+<option value="OSUAGWU MAGNUS UDO">OSUAGWU MAGNUS UDO</option>
+<option value="AZEEZ ADEKUNLE O.">AZEEZ ADEKUNLE O.</option>
+<option value="ASHIEGBU KELECHI">ASHIEGBU KELECHI</option>
+<option value="MADUBUEZE SUNDAY CASMIR">MADUBUEZE SUNDAY CASMIR</option>
+<option value="ADELEKE YAKUB">ADELEKE YAKUB</option>
+<option value="CLEMENT AMANYAM">CLEMENT AMANYAM</option>
+<option value="EZEALA ADAKU">EZEALA ADAKU</option>
+<option value="Ijeoma Nkem Chibueze">Ijeoma Nkem Chibueze</option>
+<option value="Ezekiel  Tomen Agu">Ezekiel  Tomen Agu</option>
+<option value="DR. GOPD GOPD">DR. GOPD GOPD</option>
+<option value="DIANA  GAMBO">DIANA  GAMBO</option>
+<option value="SIMON ISTIFANUS ERIC">SIMON ISTIFANUS ERIC</option>
+<option value="IDOWU OLALEKAN CHAMPION">IDOWU OLALEKAN CHAMPION</option>
+<option value="Friday Imoniche  Omolei">Friday Imoniche  Omolei</option>
+<option value="Iniodu A.N">Iniodu A.N</option>
+<option value="ORJI FRANCA NKECHI">ORJI FRANCA NKECHI</option>
+<option value="IGBAH TERHILE">IGBAH TERHILE</option>
+<option value="DR. ANDREW  NWANEVU">DR. ANDREW  NWANEVU</option>
+<option value="DR. UMEJIAKU SANDRA">DR. UMEJIAKU SANDRA</option>
+<option value="DR. OLASUNKANMI MUSIBAU ADEKUNLE">DR. OLASUNKANMI MUSIBAU ADEKUNLE</option>
+<option value="DR. RIMINI MACHUNGA MACHUNGA">DR. RIMINI MACHUNGA MACHUNGA</option>
+<option value="DR. YEKPOWUDU JUDE ISHA">DR. YEKPOWUDU JUDE ISHA</option>
+<option value="DR. KAREN NENKIMUN BAKWA">DR. KAREN NENKIMUN BAKWA</option>
+<option value="DR. JOSHUA ECHEHOYI MOSES">DR. JOSHUA ECHEHOYI MOSES</option>
+<option value="DR. NWUGO STANLEY CHIMA">DR. NWUGO STANLEY CHIMA</option>
+<option value="AMOSUM ABOSEDE ESTHER">AMOSUM ABOSEDE ESTHER</option>
+<option value="DR. OBILOM ADAKU">DR. OBILOM ADAKU</option>
+<option value="DR. DIALA ANTHONY CHIWUIKE">DR. DIALA ANTHONY CHIWUIKE</option>
+<option value="Dr Jemimah Akwashiki">Dr Jemimah Akwashiki</option>
+<option value="DR. BAMIDELE OPEYEMI">DR. BAMIDELE OPEYEMI</option>
+<option value="DR. CHUMA JERRY REUBEN">DR. CHUMA JERRY REUBEN</option>
+<option value="DR TAOFIK OLUWASEUN OGUNKUNLE">DR TAOFIK OLUWASEUN OGUNKUNLE</option>
+<option value="DR ABIMIKU SOLOMON PATRICK">DR ABIMIKU SOLOMON PATRICK</option>
+<option value="DR YUSUF IDRIS">DR YUSUF IDRIS</option>
+<option value="DR. KHALID AWOTU">DR. KHALID AWOTU</option>
+<option value="DR. MATHIAS C. DACHOM">DR. MATHIAS C. DACHOM</option>
+<option value="DR. ATTAMAH SAMUELSON C.">DR. ATTAMAH SAMUELSON C.</option>
+<option value="DR. ISHAYA DAUDA  EGWA">DR. ISHAYA DAUDA  EGWA</option>
+<option value="Dr. Grace Offo Ekyuku">Dr. Grace Offo Ekyuku</option>
+<option value="DR. MUSAH  HUSSEINA">DR. MUSAH  HUSSEINA</option>
+<option value="DR. UMAR IDRIS SULEIMAN">DR. UMAR IDRIS SULEIMAN</option>
+<option value="DR. VINCENT CHIBUEZE">DR. VINCENT CHIBUEZE</option>
+<option value="DR. AGBO CHRISTIAN">DR. AGBO CHRISTIAN</option>
+<option value="DR. JUSTICE  ODONYE">DR. JUSTICE  ODONYE</option>
+<option value="DR. OLUMA ADAH EMMANUEL">DR. OLUMA ADAH EMMANUEL</option>
+<option value="DR. EGELE C. STANLEY">DR. EGELE C. STANLEY</option>
+<option value="DR. SA&#39;ID CHUKWUBUIKE IFEKUDU">DR. SA&#39;ID CHUKWUBUIKE IFEKUDU</option>
+<option value="DR. PETER ABU">DR. PETER ABU</option>
+<option value="SURAJUDEEN BELLO">SURAJUDEEN BELLO</option>
+<option value="DR. KURE SHEKWONYADU IBRAHIM">DR. KURE SHEKWONYADU IBRAHIM</option>
+<option value="DR. UWAKWE  JONES">DR. UWAKWE  JONES</option>
+<option value="DR. ABDULLAHI YAKUBU">DR. ABDULLAHI YAKUBU</option>
+<option value="DR. PETER WUYA">DR. PETER WUYA</option>
+<option value="DR. HAJARA DAIHATU MUSA">DR. HAJARA DAIHATU MUSA</option>
+<option value="DR. AWUNOR  EPHRAIM TEMOFE">DR. AWUNOR  EPHRAIM TEMOFE</option>
+<option value="DR. GRIMAH VECHU">DR. GRIMAH VECHU</option>
+<option value="DR. EKWO NATHAN">DR. EKWO NATHAN</option>
+<option value="DR.OGBEH JOHNSON ADOYI">DR.OGBEH JOHNSON ADOYI</option>
+<option value="DR. ADOKWE LAZARUS">DR. ADOKWE LAZARUS</option>
+<option value="DR. KELECHI MOSES IKEKWE">DR. KELECHI MOSES IKEKWE</option>
+<option value="DR. YUSUF IDRIS ABIOLA">DR. YUSUF IDRIS ABIOLA</option>
+<option value="DR FATIMA ADAMU">DR FATIMA ADAMU</option>
+<option value="DR. DANIEL UCHENDU">DR. DANIEL UCHENDU</option>
+<option value="UMAR APESHI">UMAR APESHI</option>
+<option value="DR, ADOKOPI AUGUSTINE">DR, ADOKOPI AUGUSTINE</option>
+<option value="DR. ALIYU ASMA&#39;U">DR. ALIYU ASMA&#39;U</option>
+<option value="DR. MOHAMMED SHAMSUDEEN">DR. MOHAMMED SHAMSUDEEN</option>
+<option value="DR. ESTHER OKOH">DR. ESTHER OKOH</option>
+<option value="Dr. Chidozie Adikwu">Dr. Chidozie Adikwu</option>
+<option value="DR. SANI  ABUBAKAR">DR. SANI  ABUBAKAR</option>
+<option value="DR. Alphia Job">DR. Alphia Job</option>
+<option value="DR. MOLOKWU OKECHUKWU">DR. MOLOKWU OKECHUKWU</option>
+<option value="Rabo Yahaya">Rabo Yahaya</option>
+<option value="Rabo Yahaya">Rabo Yahaya</option>
+<option value="Tiya Gabriel Yohanna">Tiya Gabriel Yohanna</option>
+<option value="Dr. Bulus Emmanuel">Dr. Bulus Emmanuel</option>
+<option value="Dr. Onoja Mikel">Dr. Onoja Mikel</option>
+<option value="DR. OLIJE TIJANI">DR. OLIJE TIJANI</option>
+<option value="DR. TAR NOAH">DR. TAR NOAH</option>
+<option value="DR AMANDA BARDE">DR AMANDA BARDE</option>
+<option value="DR NJOKU CHIKA NWIDO">DR NJOKU CHIKA NWIDO</option>
+<option value="DR. MICAH OTU">DR. MICAH OTU</option>
+<option value="Joseph Godwin">Joseph Godwin</option>
+<option value="ABOJE O. ABOJE">ABOJE O. ABOJE</option>
+<option value="ADEBOLA BIALA">ADEBOLA BIALA</option>
+<option value="DR. ROFIU BAKRE">DR. ROFIU BAKRE</option>
+<option value="Dr. Aboki Yakubu">Dr. Aboki Yakubu</option>
+<option value="Dr. Dorcas Ojobo">Dr. Dorcas Ojobo</option>
+<option value="DR UTAJI ONYI HELEN">DR UTAJI ONYI HELEN</option>
+<option value="DR. SIMDI UKOHA">DR. SIMDI UKOHA</option>
+<option value="Dr. Aisha Jamo">Dr. Aisha Jamo</option>
+<option value="Dr. Oni Nwafor">Dr. Oni Nwafor</option>
+<option value="Dr. Amarachi Eni">Dr. Amarachi Eni</option>
+<option value="Dr. Abalaku Obele">Dr. Abalaku Obele</option>
+<option value="DR. HABIBA  ABDULKARIM AGABI">DR. HABIBA  ABDULKARIM AGABI</option>
+<option value="DR. FATIMAH ABDULLAHI DALHATU">DR. FATIMAH ABDULLAHI DALHATU</option>
+<option value="Panshak Gotau">Panshak Gotau</option>
+<option value="EUGENE JIBRIN">EUGENE JIBRIN</option>
+<option value="DR. TOSIN AFOLABI">DR. TOSIN AFOLABI</option>
+<option value="DR. MUSA MUHAMMAD">DR. MUSA MUHAMMAD</option>
+<option value="Dr. Damitan Yemisi">Dr. Damitan Yemisi</option>
+<option value="DR. MAIYAKI IBRAHIM YUSUF">DR. MAIYAKI IBRAHIM YUSUF</option>
+<option value="DR. OZEGBE WISDOM">DR. OZEGBE WISDOM</option>
+<option value="DR. ILANG EZEKIEL">DR. ILANG EZEKIEL</option>
+<option value="doctor doctor">doctor doctor</option>
+<option value="Dr. AHMODU DAHIRU">Dr. AHMODU DAHIRU</option>
+<option value="Dr ALPHIA JOB">Dr ALPHIA JOB</option>
+<option value="Dr EGBEGBAEDIA  PATRICK">Dr EGBEGBAEDIA  PATRICK</option>
+<option value="Dr JERRY N">Dr JERRY N</option>
+<option value="Dr AISHA AHMED BAGE">Dr AISHA AHMED BAGE</option>
+<option value="Dr MICAH OLU">Dr MICAH OLU</option>
+<option value="Dr OKEME EMMANUEL U.">Dr OKEME EMMANUEL U.</option>
+<option value="Dr Sunday Ozhe">Dr Sunday Ozhe</option>
+<option value="ZUMNAN GIMBA">ZUMNAN GIMBA</option>
+<option value="Dr. Halim Odiachi">Dr. Halim Odiachi</option>
+<option value="DR. AYINOR JOHN">DR. AYINOR JOHN</option>
+<option value="DR. KHADIJAT  MUHAMMED AYO">DR. KHADIJAT  MUHAMMED AYO</option>
+<option value="DR. UGWU  ANN O.">DR. UGWU  ANN O.</option>
+<option value="DR. MUHAMMED AMIN BADAMASI ">DR. MUHAMMED AMIN BADAMASI </option>
+<option value="DR. BULUS  JOEL">DR. BULUS  JOEL</option>
+<option value="DR SULEIMAN SANI">DR SULEIMAN SANI</option>
+<option value="DR . ANDERSON  I">DR . ANDERSON  I</option>
+<option value="DR. LAWRENCE  LAGI">DR. LAWRENCE  LAGI</option>
+<option value="Dr. TAVERSHIMA TSAVZUA">Dr. TAVERSHIMA TSAVZUA</option>
+<option value="Dr Abimiku Solomon Patrick">Dr Abimiku Solomon Patrick</option>
+<option value="Tajudeen Ibrahim">Tajudeen Ibrahim</option>
+<option value="Dr. MERCY NKWOPARA">Dr. MERCY NKWOPARA</option>
+<option value="DR. VICTOR OINU">DR. VICTOR OINU</option>
+<option value="DR. ALADE  VICTOR. E">DR. ALADE  VICTOR. E</option>
+<option value="Dr. Favour Agbo">Dr. Favour Agbo</option>
+<option value="DR. STEVE OKORO">DR. STEVE OKORO</option>
+<option value="DR. OLUWASEYE OYENIRAN">DR. OLUWASEYE OYENIRAN</option>
+<option value="DR. MOHAMMED SALIHU.O">DR. MOHAMMED SALIHU.O</option>
+<option value="DR. BAWA DOGARA. B">DR. BAWA DOGARA. B</option>
+<option value="DR. OLABAMIJI ADEOLA">DR. OLABAMIJI ADEOLA</option>
+<option value="DR. SHIE-DOMINIC ANGELINA">DR. SHIE-DOMINIC ANGELINA</option>
+<option value="DR. MESHI EMMANUEL">DR. MESHI EMMANUEL</option>
+<option value="ISAAC ADEOYE">ISAAC ADEOYE</option>
+<option value="Dr Godwin Ikongshul Ashima">Dr Godwin Ikongshul Ashima</option>
+<option value="Dr Nnamdi Aniefuna">Dr Nnamdi Aniefuna</option>
+<option value="DR.ESALA ABENA">DR.ESALA ABENA</option>
+<option value="DR. ESALA ABENE">DR. ESALA ABENE</option>
+<option value="KHADIJAH JIBRIL">KHADIJAH JIBRIL</option>
+<option value="Dr Rashida Musa">Dr Rashida Musa</option>
+<option value="ADEOLA OLABAMIJI">ADEOLA OLABAMIJI</option>
+<option value="DR. KHADIJA MUHAMMAD KABIR">DR. KHADIJA MUHAMMAD KABIR</option>
+<option value="DR. VICTOR ALADE">DR. VICTOR ALADE</option>
+<option value="MARY MOMOH">MARY MOMOH</option>
+<option value="Dr K AFOLABI-OBOIRIEN">Dr K AFOLABI-OBOIRIEN</option>
+<option value="DR. ONUOHA UZOMA">DR. ONUOHA UZOMA</option>
+<option value="DR. RUKAIYA KASIMU">DR. RUKAIYA KASIMU</option>
+<option value="Dr. Alamin Usman">Dr. Alamin Usman</option>
+<option value="DR. AFULIKE MARY">DR. AFULIKE MARY</option>
+<option value="DR. EGGA KUJE">DR. EGGA KUJE</option>
+<option value="DR. CHAGKAT LUCKY">DR. CHAGKAT LUCKY</option>
+<option value="DR. VALENTINE ADIKAIBE">DR. VALENTINE ADIKAIBE</option>
+<option value="DR. MUHAMMED KHADIJAT AYO">DR. MUHAMMED KHADIJAT AYO</option>
+<option value="DR. SAMUEL MONDAY KATUKA">DR. SAMUEL MONDAY KATUKA</option>
+<option value="Dr. Suleiman Mayaki">Dr. Suleiman Mayaki</option>
+<option value="DR. NOAH ONUH VICTOR">DR. NOAH ONUH VICTOR</option>
+<option value="Dr. Paulina Stephen">Dr. Paulina Stephen</option>
+<option value="Dr. Amina Abubakar">Dr. Amina Abubakar</option>
+<option value="Dr Idris Yusuf Shakunkun">Dr Idris Yusuf Shakunkun</option>
+<option value="DR. CHUKWU BONIFACE OGBONNA">DR. CHUKWU BONIFACE OGBONNA</option>
+<option value="DR.  EMMANUEL LUKA">DR.  EMMANUEL LUKA</option>
+<option value="DR. DAVID CHIMEZIE BARRAH">DR. DAVID CHIMEZIE BARRAH</option>
+<option value="NANRUP LAKONG">NANRUP LAKONG</option>
+<option value="PATIENCE ANTHONY">PATIENCE ANTHONY</option>
+<option value="DR. ONIGBANJO KHADIJA">DR. ONIGBANJO KHADIJA</option>
+<option value="DR. SALIHA ABUHURAIRA">DR. SALIHA ABUHURAIRA</option>
+<option value="DR VICTOR EMBUGUSHIKI">DR VICTOR EMBUGUSHIKI</option>
+<option value="DR. JOHN  EMMANUEL">DR. JOHN  EMMANUEL</option>
+<option value="KUMDUN MANYAK">KUMDUN MANYAK</option>
+<option value="DR. ANAS MUHAMMAD LOKO">DR. ANAS MUHAMMAD LOKO</option>
+<option value="JAMES AJIGE LOKOJA">JAMES AJIGE LOKOJA</option>
+<option value="ADAMU MOHAMMAD EWA">ADAMU MOHAMMAD EWA</option>
+<option value="CATHERINE SARWUAN">CATHERINE SARWUAN</option>
+<option value="BAKPAN DAKYES">BAKPAN DAKYES</option>
+<option value="DR. OSAGIE DESTINY ISERE">DR. OSAGIE DESTINY ISERE</option>
+<option value="DR AHMED USMAN AGI KANA">DR AHMED USMAN AGI KANA</option>
+<option value="GODWIN OSAWARU OSAIGBOVO">GODWIN OSAWARU OSAIGBOVO</option>
+<option value="DR. REUBEN  PAM">DR. REUBEN  PAM</option>
+<option value="DR. KONGVONG PONBOL">DR. KONGVONG PONBOL</option>
+<option value="DR. AUGUSTINE ENENCHE">DR. AUGUSTINE ENENCHE</option>
+<option value="sarah joseph">sarah joseph</option>
+<option value="DR OBADIAH JORAM">DR OBADIAH JORAM</option>
+<option value="CHRISTIANA LANE SIMON">CHRISTIANA LANE SIMON</option>
+<option value="DR. NGOZI ODUNZE-ODOALA">DR. NGOZI ODUNZE-ODOALA</option>
+<option value="Charles Charles">Charles Charles</option>
+<option value="EZEJIOFOR  UGOCHUKWU LINUS">EZEJIOFOR  UGOCHUKWU LINUS</option>
+<option value="DR. AMADI CHINONSO">DR. AMADI CHINONSO</option>
+<option value="Dr. Valentine Adikaibe">Dr. Valentine Adikaibe</option>
+<option value="Jonathan Ikonoja">Jonathan Ikonoja</option>
+<option value="DR. Philemon Kuza">DR. Philemon Kuza</option>
+<option value="DR. AMOS OSARODION">DR. AMOS OSARODION</option>
+<option value="DR. HORACE AGADA">DR. HORACE AGADA</option>
+<option value="DR. AGBO  GRACE ">DR. AGBO  GRACE </option>
+<option value="DR. EBI SAMUEL">DR. EBI SAMUEL</option>
+<option value="BEATRICE NELSON-OGBONNA">BEATRICE NELSON-OGBONNA</option>
+<option value="KOLAIS  KEFAS KABOSHIO">KOLAIS  KEFAS KABOSHIO</option>
+<option value="CMD  CMD">CMD  CMD</option>
+<option value="KHADIJA KHALID">KHADIJA KHALID</option>
+<option value="AJADI ADEBAYO">AJADI ADEBAYO</option>
+<option value="DR. ADOKOPI AUGUSTINE SUNDAY">DR. ADOKOPI AUGUSTINE SUNDAY</option>
+<option value="UCHENDU DANIEL">UCHENDU DANIEL</option>
+<option value="DR.OBIOMA EGWUAGU">DR.OBIOMA EGWUAGU</option>
+<option value="DR. GODWIN LABARAN OSSAN">DR. GODWIN LABARAN OSSAN</option>
+<option value="DR. AKPA NOAH">DR. AKPA NOAH</option>
+<option value="NS. DANKAT TUSHAK AUTA">NS. DANKAT TUSHAK AUTA</option>
+<option value="OPTOMETRY EYE">OPTOMETRY EYE</option>
+<option value="BENNETH ACHI">BENNETH ACHI</option>
+<option value="DR ACHORU CHARLES">DR ACHORU CHARLES</option>
+<option value="DR. RITA  EWUGA">DR. RITA  EWUGA</option>
+<option value="DR. MICAH JATAU">DR. MICAH JATAU</option>
+<option value="DR. BINTU MOHAMMED L.">DR. BINTU MOHAMMED L.</option>
+<option value="Admin admin">Admin admin</option>
+<option value="DR. VICTOR OLAYEMI">DR. VICTOR OLAYEMI</option>
+<option value="LADAN MUHAMMED LADAN">LADAN MUHAMMED LADAN</option>
+<option value="SAMUEL ANZAKU">SAMUEL ANZAKU</option>
+<option value="LARABA BULUS PETER">LARABA BULUS PETER</option>
+<option value="OSANGA MUSA NUHU">OSANGA MUSA NUHU</option>
+<option value="DR. YUSUF BELLO MU&#39;AZU">DR. YUSUF BELLO MU&#39;AZU</option>
+<option value="DR. IDRISU ABDULQUADRI">DR. IDRISU ABDULQUADRI</option>
+<option value="Donatus Ojoma">Donatus Ojoma</option>
+<option value="PROF. AMALI ADEKWU">PROF. AMALI ADEKWU</option>
+<option value="Dr. BONGDEN  MANBOL NANPON">Dr. BONGDEN  MANBOL NANPON</option>
+<option value="DR. AJEJE KHADIJA ADAM">DR. AJEJE KHADIJA ADAM</option>
+<option value="DR. ABDULRAZAQ MOHAMMED ABDULJABBAR">DR. ABDULRAZAQ MOHAMMED ABDULJABBAR</option>
+<option value="DR CYPRIAN  NOM">DR CYPRIAN  NOM</option>
+<option value="JACK OKOPI">JACK OKOPI</option>
+<option value="DR. DAUDA FATIMA">DR. DAUDA FATIMA</option>
+<option value="DR. SULEIMAN BABA">DR. SULEIMAN BABA</option>
+<option value="MOSES BONAT">MOSES BONAT</option>
+<option value="DR SHOLADOYE TUNDE TALIB">DR SHOLADOYE TUNDE TALIB</option>
+<option value="DR SHOLADOYE TUNDE TALIB">DR SHOLADOYE TUNDE TALIB</option>
+<option value="DR HAUWA OYANKI ADAMU">DR HAUWA OYANKI ADAMU</option>
+<option value="OSAYI AZAMU">OSAYI AZAMU</option>
+<option value="Dr. Paul  Agbo">Dr. Paul  Agbo</option>
+<option value="Dr. Yusuf Onawo">Dr. Yusuf Onawo</option>
+<option value="Dr. Elesius  Nwachukwu">Dr. Elesius  Nwachukwu</option>
+<option value="DR NDUBUKA VALENTINE">DR NDUBUKA VALENTINE</option>
+<option value="EMEKA ANYANKPELE">EMEKA ANYANKPELE</option>
+<option value="Dr. Bashir Saad">Dr. Bashir Saad</option>
+<option value="MICHAEL ANAZODO">MICHAEL ANAZODO</option>
+<option value="Dr.Idoko Entonu">Dr.Idoko Entonu</option>
+<option value="DR. HADIZATU ALIYU">DR. HADIZATU ALIYU</option>
+<option value="DR. DIKKO  YAHAYA">DR. DIKKO  YAHAYA</option>
+<option value="Dr. James Bako">Dr. James Bako</option>
+<option value="Dr. Lemech Nabasu">Dr. Lemech Nabasu</option>
+<option value="Dr. Chi-kadibia Ukoma">Dr. Chi-kadibia Ukoma</option>
+<option value="DR. MAJORITY HASSAN">DR. MAJORITY HASSAN</option>
+<option value="Dr. Afum Aboje">Dr. Afum Aboje</option>
+<option value="Dr. Esther Audu">Dr. Esther Audu</option>
+<option value="Dr. Blessing Anyuabaga">Dr. Blessing Anyuabaga</option>
+<option value="Dr. GOC GOC">Dr. GOC GOC</option>
+<option value="ANTHONY TOCHUKWU AGBALUGO">ANTHONY TOCHUKWU AGBALUGO</option>
+<option value="Dr. Abdullahi  Muhammad Ibrahim">Dr. Abdullahi  Muhammad Ibrahim</option>
+<option value="DR. LAWAL KABIR">DR. LAWAL KABIR</option>
+<option value="DR. EMMANUEL NANJUL BONIFACE">DR. EMMANUEL NANJUL BONIFACE</option>
+<option value="Isaac Ocheke">Isaac Ocheke</option>
+<option value="LUKA OGU DAUDA">LUKA OGU DAUDA</option>
+<option value="IBRAHIM IDRIS MANGA">IBRAHIM IDRIS MANGA</option>
+<option value="Aliyu Farinyaro">Aliyu Farinyaro</option>
+<option value="DR. MAHMOOD DALHAT">DR. MAHMOOD DALHAT</option>
+<option value="USMAN BUHARI">USMAN BUHARI</option>
+<option value="DR AHMED BAKO">DR AHMED BAKO</option>
+<option value="JOSEPH BABATUNDE">JOSEPH BABATUNDE</option>
+<option value="DR OLUSEYI OGUNSUA">DR OLUSEYI OGUNSUA</option>
+<option value="DR. JOHN ONWUKWE">DR. JOHN ONWUKWE</option>
+<option value="DR. NANLE MUSA">DR. NANLE MUSA</option>
+<option value="DR. UZO OHALE">DR. UZO OHALE</option>
+<option value="Dr. FRANCIS UBA">Dr. FRANCIS UBA</option>
+<option value="SAMUEL OCHENEHI">SAMUEL OCHENEHI</option>
+<option value="Dr. Bamidele Omolabake">Dr. Bamidele Omolabake</option>
+<option value="ZAINAB MAZAI">ZAINAB MAZAI</option>
+<option value="DR. WASSYFAT BABAMALLAM LAWAN">DR. WASSYFAT BABAMALLAM LAWAN</option>
+<option value="Dr. Aboje Aboje">Dr. Aboje Aboje</option>
+<option value="PETER  PABOBEBE MUWEI">PETER  PABOBEBE MUWEI</option>
+<option value="DR. JOB JERRY">DR. JOB JERRY</option>
+<option value="DR NURUDEEN TOYIN ABDULRAHEEM">DR NURUDEEN TOYIN ABDULRAHEEM</option>
+<option value="ABBAS USMAN MUHAMMED">ABBAS USMAN MUHAMMED</option>
+<option value="DEBORAH EKOM">DEBORAH EKOM</option>
+<option value="DR. Fatimah Dalhatu">DR. Fatimah Dalhatu</option>
+<option value="Rahmatu Saleh">Rahmatu Saleh</option>
+<option value="DR. JACINTA EZE ">DR. JACINTA EZE </option>
+<option value="DR. Lucky Changkat">DR. Lucky Changkat</option>
+<option value="DR. OBINNA  DIKE">DR. OBINNA  DIKE</option>
+<option value="DR. SALOME ENEADANU OBOYI">DR. SALOME ENEADANU OBOYI</option>
+<option value="OSARO EKE">OSARO EKE</option>
+<option value="HARUNA WUSE YUSUF">HARUNA WUSE YUSUF</option>
+<option value="DR. FATIMA DALHATU">DR. FATIMA DALHATU</option>
+<option value="DR. YAKUBU ALFA">DR. YAKUBU ALFA</option>
+<option value="Ishaq Isa">Ishaq Isa</option>
+<option value="Ismail Rabiu Abimiku">Ismail Rabiu Abimiku</option>
+<option value="Doctor Malah ngberene">Doctor Malah ngberene</option>
+<option value="Dr. SAMSON LOHOR">Dr. SAMSON LOHOR</option>
+<option value="NNAMANI EBUBE JOSHUA">NNAMANI EBUBE JOSHUA</option>
+<option value="Dr.AMEH FRANCIS OBEBE">Dr.AMEH FRANCIS OBEBE</option>
+<option value="Ruth  Bello">Ruth  Bello</option>
+<option value="DR. ADEDAYO ASALU">DR. ADEDAYO ASALU</option>
+<option value="Utondu Isaac Nenga">Utondu Isaac Nenga</option>
+<option value="Riyin-Rimam Andenyangtso Ali">Riyin-Rimam Andenyangtso Ali</option>
+<option value="DR. TSADO SOLOMON N.">DR. TSADO SOLOMON N.</option>
+<option value="DR AROGE CINCIN">DR AROGE CINCIN</option>
+<option value="Peter Columba Itanka">Peter Columba Itanka</option>
+<option value="Dr. Mercy Marcus">Dr. Mercy Marcus</option>
+<option value="John Ebong ">John Ebong </option>
+<option value="Dr TORO  D.K">Dr TORO  D.K</option>
+<option value="Ozigi Emmanuella">Ozigi Emmanuella</option>
+<option value="UKE JOHN AONDOAVER">UKE JOHN AONDOAVER</option>
+<option value="OCHOLI AUGUSTINE">OCHOLI AUGUSTINE</option>
+<option value="Dr. Faith oshionebo">Dr. Faith oshionebo</option>
+<option value="Dr. Faith oshionebo">Dr. Faith oshionebo</option>
+<option value="MFON ASUQUO">MFON ASUQUO</option>
+<option value="MFON ASUQUO">MFON ASUQUO</option>
+<option value="MALA BUKAR">MALA BUKAR</option>
+<option value="Ahmad Muhammad">Ahmad Muhammad</option>
+<option value="Oluchukwu Ibeafu">Oluchukwu Ibeafu</option>
+<option value="Valentine  Offiah">Valentine  Offiah</option>
+<option value="AISHA SA&#39;AD">AISHA SA&#39;AD</option>
+<option value="DR. TOBI TURAKI">DR. TOBI TURAKI</option>
+<option value="OWHO P OWHO ">OWHO P OWHO </option>
+<option value="Chinaraekele Nkameme">Chinaraekele Nkameme</option>
+<option value="Chinaraekele Nkameme">Chinaraekele Nkameme</option>
+<option value="HASSAN  TIJJANI">HASSAN  TIJJANI</option>
+<option value="Nuhu Ma&#39;an">Nuhu Ma&#39;an</option>
+<option value="John  Emmanuel">John  Emmanuel</option>
+<option value="Uduak Ebebe">Uduak Ebebe</option>
+<option value="JEREMIAH DAVID">JEREMIAH DAVID</option>
+<option value="Victory Salami">Victory Salami</option>
+<option value="FABIAN AKPAH PHILEMON">FABIAN AKPAH PHILEMON</option>
+<option value="DR. IDONGESIT UKPONG">DR. IDONGESIT UKPONG</option>
+<option value="Jude STanley">Jude STanley</option>
+<option value="BULUS JOSHUA ">BULUS JOSHUA </option>
+<option value="Blessing Onotu">Blessing Onotu</option>
+<option value="MAXWELL CHIKE OKEKE">MAXWELL CHIKE OKEKE</option>
+<option value="AMEH SYLVESTER AMEH">AMEH SYLVESTER AMEH</option>
+<option value="Shadrack Chun-Gyang">Shadrack Chun-Gyang</option>
+<option value="Silas Priscilla">Silas Priscilla</option>
+<option value="Agbo Godspower">Agbo Godspower</option>
+<option value="Dr istifanus Joy">Dr istifanus Joy</option>
+<option value="DR AMINAT SULEIMAN ALABI">DR AMINAT SULEIMAN ALABI</option>
+<option value="DR. AHMED MUHAMMED RABIU">DR. AHMED MUHAMMED RABIU</option>
+<option value="DR. MAIFATA SADIQ MU&#39;AZU">DR. MAIFATA SADIQ MU&#39;AZU</option>
+<option value="DR. AYODELE GBENGA ABIODUN">DR. AYODELE GBENGA ABIODUN</option>
+<option value="DR. FAVOUR .EBOKI">DR. FAVOUR .EBOKI</option>
+<option value="NDUBUISI MBAJIEKWE">NDUBUISI MBAJIEKWE</option>
+<option value="ISAAC GUNDU">ISAAC GUNDU</option>
+<option value="Azer Thomas">Azer Thomas</option>
+<option value="PROF. PATRICIA WADE">PROF. PATRICIA WADE</option>
+<option value="Dr. Rahina Umar">Dr. Rahina Umar</option>
+<option value="Dr. Lucy Okwajebi">Dr. Lucy Okwajebi</option>
+<option value="DR. ALICE RAMYIL">DR. ALICE RAMYIL</option>
+<option value="Dr.Yangedue Daniel  Afanga">Dr.Yangedue Daniel  Afanga</option>
+<option value="DR. GANIYAT OLAGUNJU">DR. GANIYAT OLAGUNJU</option>
+<option value="simeon achegbani">simeon achegbani</option>
+<option value="Dr. Ayok John Iliya">Dr. Ayok John Iliya</option>
+<option value="DR. STEPHEN GABRIEL">DR. STEPHEN GABRIEL</option>
+<option value="Alexander Gandu">Alexander Gandu</option>
+<option value="DORCAS INOLE ELABI">DORCAS INOLE ELABI</option>
+<option value="Dr. Chinedu Nkemdirim">Dr. Chinedu Nkemdirim</option>
+<option value="Nathaniel David">Nathaniel David</option>
+<option value="Dr. Jerry Ibrahim">Dr. Jerry Ibrahim</option>
+<option value="Dr.Owoicho  Andrew">Dr.Owoicho  Andrew</option>
+<option value="Mashat Mandong Caleb">Mashat Mandong Caleb</option>
+<option value="PHILIP JAMES ALLU">PHILIP JAMES ALLU</option>
+<option value="Ojobi Joseph Echobu">Ojobi Joseph Echobu</option>
+<option value="Dr. Adamaka Umeh">Dr. Adamaka Umeh</option>
+<option value="Nuhu Denis">Nuhu Denis</option>
+<option value="SANGI TARO">SANGI TARO</option>
+<option value="Isah Yahaya">Isah Yahaya</option>
+<option value="Solomon Alebura Emmanuel ">Solomon Alebura Emmanuel </option>
+<option value="Merari  A. Jurist">Merari  A. Jurist</option>
+<option value="Ibrahim Mohammed Okpanaki">Ibrahim Mohammed Okpanaki</option>
+<option value="Benjamin kagoro">Benjamin kagoro</option>
+<option value="ANAHI GABRIEL OZOMATA">ANAHI GABRIEL OZOMATA</option>
+<option value="Bernard James Makana">Bernard James Makana</option>
+<option value="DR. EMMANUEL EKOM">DR. EMMANUEL EKOM</option>
+<option value="ETHEL UCHENNA">ETHEL UCHENNA</option>
+<option value="Dr. Vincent Abutu">Dr. Vincent Abutu</option>
+<option value="Dr. Awadzi Stephen  Azizi ">Dr. Awadzi Stephen  Azizi </option>
+<option value=" Dr. Sylvester uwem Akpan"> Dr. Sylvester uwem Akpan</option>
+<option value="Dr. Uchanna Akwuobi">Dr. Uchanna Akwuobi</option>
+<option value="Dr. Uchenna Akwuobi">Dr. Uchenna Akwuobi</option>
+<option value="Dr. SAMUEL YAKUBU">Dr. SAMUEL YAKUBU</option>
+<option value="Sandra Randawa">Sandra Randawa</option>
+<option value="DR. ABUBAKAR YAHAYA">DR. ABUBAKAR YAHAYA</option>
+<option value="Dr. Emmanuel Meshi">Dr. Emmanuel Meshi</option>
+<option value="Dr. Halima abdukarim">Dr. Halima abdukarim</option>
+<option value="DR. HASSAN SADIQ">DR. HASSAN SADIQ</option>
+<option value="Desmond Hundu">Desmond Hundu</option>
+<option value="DR. DANJUMA HASSAN">DR. DANJUMA HASSAN</option>
+<option value="TIJJANI DALHATU YUSHA&#39;U">TIJJANI DALHATU YUSHA&#39;U</option>
+<option value="Prof. Olusayo Alao">Prof. Olusayo Alao</option>
+<option value="SAMUEL VINCENT">SAMUEL VINCENT</option>
+<option value="Dr peter akwashiki">Dr peter akwashiki</option>
+<option value="DR. HAMMED MUSIBAU">DR. HAMMED MUSIBAU</option>
+<option value="David Obor">David Obor</option>
+<option value="DR.UMMUHANI IBRAHIM">DR.UMMUHANI IBRAHIM</option>
+<option value="Dr. Matthew Sesugh iorfa">Dr. Matthew Sesugh iorfa</option>
+<option value="Dr.Matthew Sesugh Iorfa">Dr.Matthew Sesugh Iorfa</option>
+<option value="Dr Adegba Rita">Dr Adegba Rita</option>
+<option value="Joseph Ajegena Williams">Joseph Ajegena Williams</option>
+<option value="Hamamatu Umar Oseze">Hamamatu Umar Oseze</option>
+<option value="EZEKIEL OKUGYA OJITO">EZEKIEL OKUGYA OJITO</option>
+<option value="JOSEPH MOSES">JOSEPH MOSES</option>
+<option value="Grace Amos Tsakpa">Grace Amos Tsakpa</option>
+<option value="JILA JACOB">JILA JACOB</option>
+<option value="Dr AJETAYI SUNDAY OGBENJUWA">Dr AJETAYI SUNDAY OGBENJUWA</option>
+<option value="DR.MUHAMMAD  USMAN">DR.MUHAMMAD  USMAN</option>
+<option value="MUSA RABIU">MUSA RABIU</option>
+<option value="DR AISHAT YUSUF">DR AISHAT YUSUF</option>
+<option value="Nneamaka Olive Okereke ">Nneamaka Olive Okereke </option>
+<option value="Ebenezer Adama">Ebenezer Adama</option>
+<option value="KAYODE MICHEAL">KAYODE MICHEAL</option>
+<option value="Miracle Arumona">Miracle Arumona</option>
+<option value="Joshua Sardauna">Joshua Sardauna</option>
+<option value="Frank Wada">Frank Wada</option>
+<option value="DR. LAWAL MUDASHIRU">DR. LAWAL MUDASHIRU</option>
+<option value="Dr. Elijah Emmanuel">Dr. Elijah Emmanuel</option>
+<option value="BENJAMIN ANDEYABA">BENJAMIN ANDEYABA</option>
+<option value="BENJAMIN ANDEYABA">BENJAMIN ANDEYABA</option>
+<option value="Dr. Nonyelum Eze">Dr. Nonyelum Eze</option>
+<option value="Dr. Nana Hauwa Suleiman">Dr. Nana Hauwa Suleiman</option>
+<option value="Dr. agbom abraham obinna">Dr. agbom abraham obinna</option>
+<option value="Dr. Rosemary  Enokela">Dr. Rosemary  Enokela</option>
+<option value="Chikeluba Emeonye">Chikeluba Emeonye</option>
+<option value="sesugh iornenge">sesugh iornenge</option>
+<option value="Patience Enokela">Patience Enokela</option>
+<option value="Phinamajesty Izama">Phinamajesty Izama</option>
+<option value="Habibat Musa">Habibat Musa</option>
+<option value="EMMANUEL OYIBO">EMMANUEL OYIBO</option>
+<option value="Jubril Abdulkareem">Jubril Abdulkareem</option>
+<option value="nuhu  bankwhot">nuhu  bankwhot</option>
+<option value="Victor Adah Ozayashi">Victor Adah Ozayashi</option>
+<option value="DR. DANGANA JOSEPH">DR. DANGANA JOSEPH</option>
+<option value="Ajayi Bashir">Ajayi Bashir</option>
+<option value="ADAMU ADAMU">ADAMU ADAMU</option>
+<option value="David Azaki">David Azaki</option>
+<option value="Dr. John Abutu job">Dr. John Abutu job</option>
+<option value="DR. AINA OLUKAYODE OLUSEUN">DR. AINA OLUKAYODE OLUSEUN</option>
+<option value="DR. ERNESTO AKEME">DR. ERNESTO AKEME</option>
+<option value="LILIAN ANOSIKE">LILIAN ANOSIKE</option>
+<option value="DR. SHARON OLOWO">DR. SHARON OLOWO</option>
+<option value="DR. GIFT ONOJA">DR. GIFT ONOJA</option>
+<option value="Moses Ejila">Moses Ejila</option>
+<option value="Dr. Abel Dahunsi">Dr. Abel Dahunsi</option>
+<option value="caleb michael">caleb michael</option>
+<option value="INTERNAL  MEDICINE A">INTERNAL  MEDICINE A</option>
+<option value="INTERNAL MEDICINE">INTERNAL MEDICINE</option>
+<option value="INTERNAL  MEDICINE B">INTERNAL  MEDICINE B</option>
+<option value="INTERNAL MEDICINE D">INTERNAL MEDICINE D</option>
+<option value="INTERNAL  MEDICINE E">INTERNAL  MEDICINE E</option>
+<option value="Al-mustapha  Kabiru ndagi">Al-mustapha  Kabiru ndagi</option>
+<option value="Dr. Mariam Kasuwa">Dr. Mariam Kasuwa</option>
+<option value="DOCTOR DOCTOR">DOCTOR DOCTOR</option>
+<option value="Dr Geoffrey Nwafor">Dr Geoffrey Nwafor</option>
+<option value="francis opara chukwuemeka">francis opara chukwuemeka</option>
+<option value="Salamatu Silas">Salamatu Silas</option>
+<option value="CHIMA  DENNIS ARINZE">CHIMA  DENNIS ARINZE</option>
+<option value="DR. PATRICK  ENEH">DR. PATRICK  ENEH</option>
+<option value="LOVETH ONYILO ">LOVETH ONYILO </option>
+<option value="Dogoh mngusuur aondo_agher">Dogoh mngusuur aondo_agher</option>
+<option value="Yaksun Dalong">Yaksun Dalong</option>
+<option value="DR. FEMI CHIMEZIE NWANKWOALA">DR. FEMI CHIMEZIE NWANKWOALA</option>
+<option value="FAITH ITODO">FAITH ITODO</option>
+<option value="DR OGONNA ANAGBO">DR OGONNA ANAGBO</option>
+<option value="DR. AGORUA ZIMUZOCHUKWU ">DR. AGORUA ZIMUZOCHUKWU </option>
+<option value="AGORUA ZIMUZOCHUKWU">AGORUA ZIMUZOCHUKWU</option>
+<option value="JOSEPH&#39; ADEREHINWO ADEBOWALE">JOSEPH&#39; ADEREHINWO ADEBOWALE</option>
+<option value="Patience ngozi Ugwunangwu">Patience ngozi Ugwunangwu</option>
+<option value="DR MOSUGU OSEYIMAWA">DR MOSUGU OSEYIMAWA</option>
+<option value="DR OTHMAN ISHAKU">DR OTHMAN ISHAKU</option>
+<option value="DR HARRISON LAWAL DAVID">DR HARRISON LAWAL DAVID</option>
+<option value="DR JAMES BEN">DR JAMES BEN</option>
+<option value="MRS ELIZABETH SAMUEL">MRS ELIZABETH SAMUEL</option>
+<option value="Olu Moses">Olu Moses</option>
+<option value="Dr. Joseph Ajegena Williams ">Dr. Joseph Ajegena Williams </option>
+<option value="ROTIMI ADEWUMI">ROTIMI ADEWUMI</option>
+<option value="Akawu Auta">Akawu Auta</option>
+<option value="AKAWU AUTA">AKAWU AUTA</option>
+<option value="NSEABASI AKPAN">NSEABASI AKPAN</option>
+<option value="Dr. Micah Kadon shadrach">Dr. Micah Kadon shadrach</option>
+<option value="Nurat Adeleye">Nurat Adeleye</option>
+<option value="Chukwuma Ofozor Kenneth ">Chukwuma Ofozor Kenneth </option>
+<option value="Haruna Envuluanza">Haruna Envuluanza</option>
+<option value="Qadri Adeleye ">Qadri Adeleye </option>
+<option value="Aishat Queen  Abdullahi">Aishat Queen  Abdullahi</option>
+<option value="Istifanus Coney">Istifanus Coney</option>
+<option value="ELIZABETH ERU">ELIZABETH ERU</option>
+<option value="Christopher Anche">Christopher Anche</option>
+<option value="Alexender Moses">Alexender Moses</option>
+<option value="Dr.  Bulus  Peter Umaru">Dr.  Bulus  Peter Umaru</option>
+<option value="Dr. Bulus Peter Umaru">Dr. Bulus Peter Umaru</option>
+<option value="DR. RHODA YAIRUS">DR. RHODA YAIRUS</option>
+<option value="Christopher  Anche">Christopher  Anche</option>
+<option value="DR. MARK ADIKWU">DR. MARK ADIKWU</option>
+<option value="Ibrahim  Mustapha ">Ibrahim  Mustapha </option>
+<option value="Michael Iduh">Michael Iduh</option>
+<option value="Dr JOY ANGBA">Dr JOY ANGBA</option>
+<option value="Precious Kwaghfan">Precious Kwaghfan</option>
+<option value="Agnes Nuhu ">Agnes Nuhu </option>
+<option value="DR. VICTORIA OKON-EYO">DR. VICTORIA OKON-EYO</option>
+<option value="James Ejembi">James Ejembi</option>
+<option value="DR. JOHN INALEGWU">DR. JOHN INALEGWU</option>
+<option value="DR. MUSTAPHA  MANGA ">DR. MUSTAPHA  MANGA </option>
+<option value="ZAINAB KOLO">ZAINAB KOLO</option>
+<option value="ONCHE MOSES">ONCHE MOSES</option>
+<option value="TEAM A GENERAL SURGERY ">TEAM A GENERAL SURGERY </option>
+<option value="TEAM B GENERAL SURGERY ">TEAM B GENERAL SURGERY </option>
+<option value="Christine Yusufu">Christine Yusufu</option>
+<option value="SALIHU YAHAYA">SALIHU YAHAYA</option>
+<option value="TONI IGBEDE">TONI IGBEDE</option>
+<option value="TONI IGBEDE">TONI IGBEDE</option>
+<option value="PETER OBI">PETER OBI</option>
+<option value="SAMUEL AMEH">SAMUEL AMEH</option>
+<option value="Mansur Ramalan">Mansur Ramalan</option>
+<option value="Dr. Mansur Ramalan">Dr. Mansur Ramalan</option>
+</select>
+                            <input name="PatientName" style="display:none" />
+                            <br />
+                            <br />
+                            <div style="float:right">
+                                <input type="submit" value="Add Note" class="submitnote btn btn-primary" />
+                                <a href="#" class="btnnote btn btn-success" style="display:none">Submitting in process...</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+</form>
+            <hr />
+
+        </div>
+    </div>
+
+
+
+
+
+    <!-- MODALS (All Preserved) -->
+    <div class="modal fade" id="Diagnosis" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">New Diagnosis</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal">
+                        <div class="form-group" style="display:none">
+                            <input type="text" value="803658" class="form-control" id="HRN" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Type</label>
+                            <div class="col-md-10">
+                                <select class="form-control" id="DiaType" name="DiaType" required="required"><option value="">--Select a type--</option>
+<option value="Assessment">Assessment</option>
+<option value="Diagnosis">Diagnosis</option>
+<option value="Differential">Differential</option>
+</select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Diagnosis</label>
+                            <div class="col-md-10">
+                                <textarea class="form-control" id="Diagnosisname_Code" rows="3" required="required"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="return Add();">Add</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Modals Preserved -->
+    <div class="modal fade" id="Vital" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">New Vital Sign</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal" id="VitalId">
+                        <div class="form-group" style="display:none">
+                            <input type="text" value="803658" class="form-control" id="HRN" readonly="readonly" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Temp.</label>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" id="Temperature" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Weight</label>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" id="Weight" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">BP</label>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" id="Blood_Pressure" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">RR</label>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" id="RespiratoryRate" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Pulse Rate</label>
+                            <div class="col-md-10">
+                                <input type="text" class="form-control" id="HeartRate" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Time</label>
+                            <div class="col-md-10">
+                                <input type="time" class="form-control" id="VitalTime" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="return AddVital();">Add</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="ProDetail" style="display:none"></div>
+    <div id="views" style="display:none"></div>
+    <div id="LabView" style="display:none"></div>
+    <div id="LabViewResult" style="display:none"></div>
+    <div id="consultation" style="display:none"></div>
+    <div id="Padiatric" style="display:none"></div>
+
+
+    <div id="alertview" style="display:none">
+        
+    </div>
+
+
+
+
+</div>
+
+                <!-- .right-sidebar -->
+                <div class=" hidden-print right-sidebar">
+                    <div class="slimscrollright">
+                        <div class="rpanel-title"> Service Panel <span><i class="ti-close right-side-toggle"></i></span> </div>
+                        <div class="r-panel-body">
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- /.right-sidebar -->
+            </div>
+            <!-- /.container-fluid -->
+            <footer class="hidden-print footer text-center"> 2026 &copy; <a href="http://www.osoftint.com" target="_blank">OSOFT INTEGRATED RESOURCES LTD</a> </footer>
+        </div>
+        <!-- /#page-wrapper -->
+    </div>
+    <!-- /#wrapper -->
+    <!-- jQuery -->
+    
+    <!-- Bootstrap Core JavaScript -->
+    <script src="/ConsultScripts/bootstrap.min.js"></script>
+    <script src="/Custom Script and css/bootstrap/dist/js/tether.min.js"></script>
+    
+    <script src="/Custom Script and css/plugins/bower_components/bootstrap-extension/js/bootstrap-extension.min.js"></script>
+    <!-- Menu Plugin JavaScript -->
+    <script src="/Custom Script and css/plugins/bower_components/sidebar-nav/dist/sidebar-nav.min.js"></script>
+    <!--slimscroll JavaScript -->
+    <script src="/Custom Script and css/js/jquery.slimscroll.js"></script>
+    <!--Wave Effects -->
+    <script src="/Custom Script and css/js/waves.js"></script>
+    <!--Morris JavaScript -->
+    <script src="/Custom Script and css/plugins/bower_components/raphael/raphael-min.js"></script>
+    <script src="/Custom Script and css/plugins/bower_components/morrisjs/morris.js"></script>
+    <!-- Sparkline chart JavaScript -->
+    <script src="/Custom Script and css/plugins/bower_components/jquery-sparkline/jquery.sparkline.min.js"></script>
+    <!-- jQuery peity -->
+    <script src="/Custom Script and css/plugins/bower_components/peity/jquery.peity.min.js"></script>
+    <script src="/Custom Script and css/plugins/bower_components/peity/jquery.peity.init.js"></script>
+    <!-- Custom Theme JavaScript -->
+    <script src="/Custom Script and css/js/custom.min.js"></script>
+    <script src="/Custom Script and css/js/dashboard1.js"></script>
+    <script src="/Scripts/jquery.webcam.js"></script>
+    <!--Style Switcher -->
+    <script src="/Custom Script and css/plugins/bower_components/styleswitcher/jQuery.style.switcher.js"></script>
+
+    <script src="/ConsultScripts/jquery-1.10.2.min.js"></script>
+    <script src="/ConsultScripts/jquerry-ui-min.js"></script>
+    <script src="/ConsultScripts/bootstrap.min.js"></script>
+    <script src="/ConsultScripts/canvas.js"></script>
+    <script src="/ConsultScripts/index.js"></script>
+    
+
+    <script src="/Scripts/Sweetalert.js"></script>
+    <script src="/Scripts/general.js"></script>
+    <script src="/Scripts/Alert.js"></script>
+
+    <script src="/Content/DataTable/Js/jquery.dataTables.min.js"></script>
+    <script src="/Content/DataTable/Js/dataTables.buttons.min.js"></script>
+    <script src="/Content/DataTable/Js/jszip.min.js"></script>
+    <script src="/Content/DataTable/Js/pdfmake.min.js"></script>
+    <script src="/Content/DataTable/Js/vfs_fonts.js"></script>
+    <script src="/Content/DataTable/Js/buttons.html5.min.js"></script>
+    <script src="/Content/DataTable/Js/buttons.print.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#example').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+        });
+    </script>
+
+    
+        <script src="/Scripts/jquery.signalR-2.4.3.min.js"></script>
+        <script src="/signalr/hubs"></script>
+
+    
+
+        <script src="/ckeditor/ckeditor.js"></script>
+        <script src="/ckeditor/adapters/jquery.js"></script>
+        <script>
+            CKEDITOR.replace('textarea-id');
+            $('.submitnote').click(function () {
+                var bodyAdd = CKEDITOR.instances['textarea-id'].getData();
+                $('#inp_htmlcode').val(bodyAdd);
+                $(".btnnote").show();
+                $(".submitnote").hide();
+            });
+
+            $('.searchForm').submit(function (e) {
+                e.preventDefault();
+                var $form = $(this);
+                $.post($form.attr("action"), $form.serialize()).done(function (res) {
+                    alert(res.message);
+                    $("#inp_htmlcode").val("");
+                    window.top.location.reload();
+                });
+            });
+
+        </script>
+
+        <script type="text/javascript">
+        $(document).ready(function () {
+
+            var url = "";
+            $("#views").dialog({
+                title: 'Do Vital Sign',
+                autoOpen: false,
+                width: 'auto',
+                height: 300,
+                modal: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Cancel": function () {
+                        $(this).dialog("close");
+                    }
+                }
+            });
+
+            $("#LabView").dialog({
+                //title: 'Lab Result',
+                autoOpen: false,
+                width: 'auto',
+                height: 1000,
+                 maxWidth: 600,
+                modal: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Close": function () {
+                        $(this).dialog("close");
+                        window.top.location.reload();
+                    }
+                }
+            });
+            $("#LabViewResult").dialog({
+                //title: 'Lab Result',
+                autoOpen: false,
+                width: 'auto',
+                height: 900,
+                modal: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Close": function () {
+                        $(this).dialog("close");
+                        //window.top.location.reload();
+                    }
+                }
+            });
+
+            $("#consultation").dialog({
+                //title: 'Lab Result',
+                autoOpen: false,
+                width: 'auto',
+                height: 900,
+                modal: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Close": function () {
+                        $(this).dialog("close");
+                        window.top.location.reload();
+                    }
+                }
+            });
+
+            $("#alertview").dialog({
+                title: 'Confirmation Message',
+                autoOpen: false,
+                modal: true,
+                height: 200,
+                width: 'auto',
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                },
+                buttons: {
+                    "OK": function () {
+                        $(this).dialog("close");
+                    },
+                    "Close": function () {
+                        $(this).dialog("close");
+                    }
+                }
+            });
+
+
+            $("#ProDetail").dialog({
+                title: 'Procedure Report Detail',
+                autoOpen: false,
+                width: 'auto',
+                height: 600,
+                modal: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Cancel": function () {
+                        $(this).dialog("close");
+                    }
+                }
+            });
+            $("#Padiatric").dialog({
+                title: '',
+                autoOpen: false,
+                width: 'auto',
+                height: 600,
+                modal: true,
+                contentType: "application/json; charset=utf-8",
+                dataType: "html",
+                draggable: true,
+                open: function (event, ui) {
+                    $(".ui-dialog-titlebar-close").hide();
+                    $(this).load(url);
+                },
+                buttons: {
+                    "Close": function () {
+                        $(this).dialog("close");
+                    }
+                }
+            });
+
+            if ('' !== "") {
+                $("#alertview").dialog("open");
+            }
+
+            $(".lnkvcreate").click("click", function (e) {
+                url = $(this).attr('href');
+                $(".ui-dialog-title").html("");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#vital_sisgn").dialog("open");
+                return false;
+            });
+            $(".lnkDetail").click("click", function (e) {
+                // e.preventDefault(); use this or return false
+                url = $(this).attr('href');
+                //$(".ui-dialog-title").html("Laboratory Result");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#LabView").dialog('open');
+
+                return false;
+            });
+            $(".consult").click("click", function (e) {
+                // e.preventDefault(); use this or return false
+                url = $(this).attr('href');
+                $(".ui-dialog-title").html("PATIENT CONSULTATION");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#consultation").dialog('open');
+
+                return false;
+            });
+              $(".lnkDetailResult").click("click", function (e) {
+                // e.preventDefault(); use this or return false
+                url = $(this).attr('href');
+                //$(".ui-dialog-title").html("Laboratory Result");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#LabViewResult").dialog('open');
+
+                return false;
+            });
+            $(".Padiat").click("click", function (e) {
+                // e.preventDefault(); use this or return false
+                url = $(this).attr('href');
+                //$(".ui-dialog-title").html("Padiatric History");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#Padiatric").dialog('open');
+
+                return false;
+            });
+
+
+            $(".gethist").click("click", function (e) {
+                // e.preventDefault(); use this or return false
+                url = $(this).attr('href');
+                $(".ui-dialog-title").html("NEW RECORD");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#LabView").dialog('open');
+
+                return false;
+            });
+            $("#lnkcreate").click(function () {
+                url = $(this).attr('href');
+                $(".ui-dialog-title").html("New Note");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#views").dialog('open');
+
+                return false;
+            });
+
+            $(".Procclass").click(function () {
+                url = $(this).attr('href');
+                $(".ui-dialog-title").html("Procedure Report Detail");
+                $(".ui-dialog-titlebar").css({
+                    'background-color': '#01936f',
+                    'color': 'white'
+                });
+                $("#ProDetail").dialog('open');
+                return false;
+            });
+
+            $('.close').click(function () {
+
+                window.top.location.reload();
+            });
+
+        });
+
+        function Add() {
+            var Diagno = $('#Diagnosisname_Code').val();
+            if (Diagno == null || Diagno == "") {
+                alert("Sorry! diagnosis box can not be empty.");
+            }
+            else {
+                var Diaty = $('#DiaType').val();
+                var hrn = $('#HRN').val();
+
+                if (dia === null || dia === "") {
+                    alert('Please ensure diagnosis is entered');
+                    $('#Diagnosis').modal('open');
+                }
+                var diagnosis = {
+                    Diagnosisname_Code: Diagno,
+                    DiaType: Diaty,
+                    HRN: hrn
+                };
+                $.ajax({
+                    url: "/patients/Diagnosis",
+                    data: JSON.stringify(diagnosis),
+                    type: "POST",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        if (result.message) {
+                            alert(result.message);
+                            $('#Diagnosisname_Code').val('');
+                            $('#DiaType').val('')
+                            $('#Diagnosis').modal('open');
+                            window.top.location.reload();
+                        }
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+            }
+
+
+        };
+
+
+        function AddVital() {
+            var VitalSign = {
+                HRN: $('#HRN').val(),
+                Temperature: $('#Temperature').val(),
+                Weight: $('#Weight').val(),
+                Blood_Pressure: $('#Blood_Pressure').val(),
+                HeartRate: $('#HeartRate').val(),
+                RespiratoryRate: $('#RespiratoryRate').val(),
+                TimeTaken:$("VitalTime").val()
+            };
+            $.ajax({
+                url: "/patients/VitalSign",
+                data: JSON.stringify(VitalSign),
+                type: "POST",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (result) {
+                    if (result.message)
+                    {
+                        alert(result.message);
+                        window.top.location.reload();
+                        $('#Vital').modal('hide');
+                    }
+
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+        };
+
+        function AddMed() {
+
+            var dos = $('#Dosage').val();
+            var Drug = $('#DrugName').val();
+            var Dur = $('#Duration').val();
+            var Pres = $('#Prescript').val();
+
+           if (Drug === null || Drug === "" /*|| Dur == null || Dur == ""*/ /*|| Pres == null || Pres == ""*/)
+            {
+                alert('Pease ensure a drug is selected, Duration and Prescription is entered, Thank you.');
+                $('#Med').modal('open');
+
+            }
+                var Med = {
+                    HRN: $('#pat').val(),
+                    Dose: dos,
+                    Prescription: Pres,
+                    MedicationName: Drug,
+                    Duration: Dur,
+                    Senddrug: $("#sdrug").val()
+                };
+                $.ajax({
+                    url: "/patients/Med",
+                    data: JSON.stringify(Med),
+                    type: "POST",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        alert(result.message)
+                        clearMed();
+                        $('#Med').modal('open');
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+
+        };
+
+        function AddNonPharm() {
+
+            var Pres = $('#NonPre').val();
+
+            if (Pres === null) {
+                alert('Prescription can not be nil.');
+                $('#NonPharm').modal('open');
+
+            }
+            var preb = {
+                HRN: $('#pno').val(),
+                Prescription: $('#NonPre').val()
+            };
+            $.ajax({
+                url: "/patients/NonPharm",
+                data: JSON.stringify(preb),
+                type: "POST",
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (result) {
+                    alert(result.message);
+                    clearNonPharm();
+                    $('#NonPharm').modal('open');
+                },
+                error: function (errormessage) {
+                    alert(errormessage.responseText);
+                }
+            });
+
+
+        };
+        function AddNote() {
+
+            var Rea = $('#Reason').val();
+
+            if (Rea === null || Rea==="")
+            {
+                alert('The detail of the Note is not entered. Please fill in the note detail. Thank you');
+                $('#Note').modal('open');
+            }
+
+
+                var NewNote = {
+                    Reason: Rea,
+                    HRN: $('#HRN').val()
+                };
+                $.ajax({
+                    url: "/patients/vist",
+                    data: JSON.stringify(NewNote),
+                    type: "POST",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        if (result.message) {
+                            alert(result.message)
+                            window.top.location.reload();
+                            $('#Note').modal('hide');
+
+                        }
+
+
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+
+        };
+
+
+        function AddTest() {
+
+            var invest = $('#Investigation').val();
+            var Speciemen = $('.speciementype').val();
+
+            if (invest === null || Speciemen === null || invest === "" || Speciemen === "")
+            {
+                alert('Please Ensure an investigation and nature of speciemen is selected. Thank You.');
+                $('#Test').modal('open');
+            }
+
+                var NewTest = {
+                    Diagnosis: $('#dia').val(),
+                    Investigation: invest,
+                    NatureOfSpecimen: Speciemen,
+                    SendType : $(".sdrug").val(),
+                    PatientNumber: $('#HRN').val()
+                };
+                $.ajax({
+                    url: "/patients/Test",
+                    data: JSON.stringify(NewTest),
+                    type: "POST",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        alert(result.message);
+                        clearTest();
+                        $('#Test').modal('open');
+
+                        //window.top.location.reload();
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+
+
+        };
+
+        function AddProc() {
+            var proc = $('#ProcedureType').val();
+
+            if (proc === null || proc === "")
+            {
+                alert('Procedure type can not be empty.');
+                $('#Proc').modal('open');
+            }
+
+                var Proc = {
+                    ProcedureName: proc,
+                    Diagnosis: $('#Prodia').val(),
+                    HRN: $('#HRN').val()
+            };
+
+                $.ajax({
+                    url: "/patients/Proc",
+                    data: JSON.stringify(Proc),
+                    type: "POST",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        alert(result.message);
+                        clearProc();
+                        $('#Proc').modal('open');
+                        //$('#ProcedureType').val("");
+
+                        //window.top.location.reload();
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+
+
+
+        };
+
+
+        function AddXray() {
+            var imag = $('#ImagingType').val();
+            if (imag === null||imag==="")
+            {
+                alert('The Imaging Type or X-Ray can not be empty');
+                $('#Xray').modal('open');
+            }
+
+                var xray = {
+                    Investigation: imag,
+                    Diagnosis: $('#XrayDia').val(),
+                    Side: $("#xrayside").val(),
+                    Views: $("#xrayview").val(),
+                    PatientNumber: $('#HRN').val()
+            };
+
+                $.ajax({
+                    url: "/patients/Test",
+                    data: JSON.stringify(xray),
+                    type: "POST",
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        alert(result.message);
+                        clearXray();
+                        $('#Xray').modal('open');
+                    },
+                    error: function (errormessage) {
+                        alert(errormessage.responseText);
+                    }
+                });
+        };
+
+
+            function clearTextBox() {
+                $('#Diagnosisname_Code').val("");
+                $('#DiaType').val("");
+        };
+
+            function clearVital() {
+                $('#Temperature').val(""),
+                    $('#Weight').val(""),
+                    $('#Blood_Pressure').val(""),
+                    $('#RespiratoryRate').val(""),
+                    $('#HeartRate').val("");
+        };
+
+            function clearNote() {
+                Reason: $('#Reason').val("");
+        };
+
+        function clearMed() {
+            $('#DrugName').val(""),
+                $('#Dosage').val(""),
+                $('#Prescript').val(""),
+                $('#Duration').val("");
+
+        };
+        function clearNonPharm() {
+            $('#NonPre').val("");
+        };
+        function clearTest() {
+            $('#NatureOfSpecimen').val("");
+            $('#Investigation').val("");
+        };
+        function clearProc() {
+            $('#ProcedureType').val("");
+        };
+
+        function clearXray() {
+            ImagingType: $('#ImagingType').val("");
+        };
+        </script>
+        <script type="text/javascript">
+            //$(function () {
+            //    $("#Diagnosisname_Code").autocomplete({
+            //        source: function (request, response) {
+            //            $.ajax({
+            //                url: '/patients/AutoComplete/',
+            //                data: "{ 'Diagnosis': '" + request.term + "'}",
+            //                dataType: "json",
+            //                type: "POST",
+            //                contentType: "application/json; charset=utf-8",
+            //                success: function (data) {
+            //                    response($.map(data, function (item) {
+            //                        return item;
+            //                    }))
+            //                },
+            //                error: function (response) {
+            //                    alert(response.responseText);
+            //                },
+            //                failure: function (response) {
+            //                    alert(response.responseText);
+            //                }
+            //            });
+            //        },
+            //        select: function (e, i) {
+            //            $("#hfCustomer").val(i.item.val);
+            //        },
+            //        minLength: 1
+            //    });
+            //});
+
+            $(document).ready(function () {
+                $("#Diagnosisname_Code").autocomplete({
+                    source: function (req, resp) {
+                        $.ajax({
+                            url: "/generalhistories/Autocomplete",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Diagnosis: GetCurrentSearchTerm(req.term) },
+                            success: function (data) {
+                                resp($.map(data, function (item) {
+                                    return { label: item.DiagnosisName, value: item.DiagnosisName };
+                                }));
+
+                            }
+                        });
+                    },
+
+                    select: function (event, ui) {
+                        var LastValue = splitCurrentText(this.value);
+                        LastValue.pop();
+                        LastValue.push(ui.item.value);
+                        LastValue.push("");
+                        this.value = LastValue.join(",");
+                        return false;
+                    },
+                    focus: function () {
+                        return false;
+                    },
+                    minLength: 2
+                });
+                function splitCurrentText(LastTerm) {
+
+                    return LastTerm.split(/,\s*/);
+                }
+
+                function GetCurrentSearchTerm(LastTerm) {
+
+                    return splitCurrentText(LastTerm).pop();
+                }
+            });
+
+
+
+
+
+
+            $(function () {
+                $("#Duration").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: '/patients/AutoComplete/',
+                            data: "{ 'Dur': '" + request.term + "'}",
+                            dataType: "json",
+                            type: "POST",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                response($.map(data, function (item) {
+                                    return item;
+                                }))
+                            },
+                            error: function (response) {
+                                alert(response.responseText);
+                            },
+                            failure: function (response) {
+                                alert(response.responseText);
+                            }
+                        });
+                    },
+                    select: function (e, i) {
+                        $("#hfCustomer").val(i.item.val);
+                    },
+                    minLength: 1
+                });
+            });
+            $(function () {
+                $("#Dosage").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: '/patients/AutoComplete/',
+                            data: "{ 'Dos': '" + request.term + "'}",
+                            dataType: "json",
+                            type: "POST",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                response($.map(data, function (item) {
+                                    return item;
+                                }))
+                            },
+                            error: function (response) {
+                                alert(response.responseText);
+                            },
+                            failure: function (response) {
+                                alert(response.responseText);
+                            }
+                        });
+                    },
+                    select: function (e, i) {
+                        $("#hfCustomer").val(i.item.val);
+                    },
+                    minLength: 1
+                });
+            });
+            $(function () {
+                $("#Prescripts").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: '/patients/AutoComplete/',
+                            data: "{ 'Pre': '" + request.term + "'}",
+                            dataType: "json",
+                            type: "POST",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (data) {
+                                response($.map(data, function (item) {
+                                    return item;
+                                }))
+                            },
+                            error: function (response) {
+                                alert(response.responseText);
+                            },
+                            failure: function (response) {
+                                alert(response.responseText);
+                            }
+                        });
+                    },
+                    select: function (e, i) {
+                        $("#hfCustomer").val(i.item.val);
+                    },
+                    minLength: 1
+                });
+            });
+        </script>
+
+        <script type="text/javascript">
+
+            $(document).ready(function () {
+
+                $(".labtest").autocomplete({
+                    source: function (req, resp) {
+                        $.ajax({
+                            url: "/generalhistories/Autocomplete",
+                            type: "POST",
+                            dataType: "json",
+                            data: { labtest: GetCurrentSearchTerm(req.term) },
+                            success: function (data) {
+                                resp($.map(data, function (item) {
+                                    return { label: item.ServiceCategoryName, value: item.ServiceCategoryName };
+                                }));
+
+                            }
+                        });
+                    },
+
+                    select: function (event, ui) {
+                        var LastValue = splitCurrentText(this.value);
+                        LastValue.pop();
+                        LastValue.push(ui.item.value);
+                        LastValue.push("");
+                        this.value = LastValue.join(",");
+                        return false;
+                    },
+                    focus: function () {
+                        return false;
+                    },
+                    minLength: 2
+                });
+
+
+
+                $("#Investigation").autocomplete({
+                    source: function (req, resp) {
+                        $.ajax({
+                            url: "/patients/Autocomplete",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Test: GetCurrentSearchTerm(req.term) },
+                            success: function (data) {
+                                resp($.map(data, function (item) {
+                                    return { label: item.ServiceCategoryName + " (₦" + item.SellingPrice + ")" + " (" + item.SchemeCategory + ")", value: item.ServiceCategoryName };
+                                }))
+
+                            }
+                        })
+                    },
+
+                    select: function (event, ui) {
+                        var LastValue = splitCurrentText(this.value);
+                        LastValue.pop();
+                        LastValue.push(ui.item.value);
+                        LastValue.push("");
+                        this.value = LastValue.join("");
+                        return false;
+                    },
+                    focus: function () {
+                        return false;
+                    },
+                    minLength: 2
+                });
+
+                $("#DrugName").autocomplete({
+                    source: function (req, resp) {
+                        $.ajax({
+                            url: "/patients/Autocomplete",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Med: GetCurrentSearchTerm(req.term) },
+                            success: function (data) {
+                                resp($.map(data, function (item) {
+                                    return { label: item.ServiceCategoryName + " (" + item.SchemeCategory + ")", value: item.ServiceCategoryName };
+                                }))
+
+                            }
+                        })
+                    },
+
+                    select: function (event, ui) {
+                        var LastValue = splitCurrentText(this.value);
+                        LastValue.pop();
+                        LastValue.push(ui.item.value);
+                        LastValue.push("");
+                        this.value = LastValue.join("");
+                        return false;
+                    },
+                    focus: function () {
+                        return false;
+                    },
+                    minLength: 2
+                });
+
+
+                $("#ProcedureType").autocomplete({
+                    source: function (req, resp) {
+                        $.ajax({
+                            url: "/patients/Autocomplete",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Proc: GetCurrentSearchTerm(req.term) },
+                            success: function (data) {
+                                resp($.map(data, function (item) {
+                                    return { label: item.ServiceCategoryName + " (₦" + item.SellingPrice + ")" + " (" + item.SchemeCategory + ")", value: item.ServiceCategoryName };
+                                }))
+
+                            }
+                        })
+                    },
+
+                    select: function (event, ui) {
+                        var LastValue = splitCurrentText(this.value);
+                        LastValue.pop();
+                        LastValue.push(ui.item.value);
+                        LastValue.push("");
+                        this.value = LastValue.join("");
+                        return false;
+                    },
+                    focus: function () {
+                        return false;
+                    },
+                    minLength: 2
+                });
+
+
+                $("#ImagingType").autocomplete({
+                    source: function (req, resp) {
+                        $.ajax({
+                            url: "/patients/Autocomplete",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Xray: GetCurrentSearchTerm(req.term) },
+                            success: function (data) {
+                                resp($.map(data, function (item) {
+                                    return { label: item.ServiceCategoryName + " (₦" + item.SellingPrice + ")" + " (" + item.SchemeCategory + ")", value: item.ServiceCategoryName };
+                                }))
+
+                            }
+                        })
+                    },
+
+                    select: function (event, ui) {
+                        var LastValue = splitCurrentText(this.value);
+                        LastValue.pop();
+                        LastValue.push(ui.item.value);
+                        LastValue.push("");
+                        this.value = LastValue.join("");
+                        return false;
+                    },
+                    focus: function () {
+                        return false;
+                    },
+                    minLength: 2
+                });
+
+
+                function splitCurrentText(LastTerm) {
+
+                    return LastTerm.split(/,\s*/);
+                }
+
+                function GetCurrentSearchTerm(LastTerm) {
+
+                    return splitCurrentText(LastTerm).pop();
+                }
+            });
+        </script>
+
+    
+</body>
+
+</html>
